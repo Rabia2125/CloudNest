@@ -1,12 +1,12 @@
 
 import os
+
 from pymongo import MongoClient
 from pymongo.errors import PyMongoError
 from dotenv import load_dotenv
 
 load_dotenv()
 
-MONGO_URI = os.getenv("MONGO_URI")
 DATABASE_NAME = os.getenv("DATABASE_NAME", "cloudnest_db")
 
 client = None
@@ -17,27 +17,34 @@ def connect_database():
     global client, database
 
     try:
-        if not MONGO_URI:
-            raise ValueError("MONGO_URI is missing in .env file")
+        mongo_uri = os.getenv("MONGO_URI")
+
+        if not mongo_uri:
+            raise ValueError("MONGO_URI environment variable is missing.")
+
+        # Reuse an existing connection if available.
+        if client is not None and database is not None:
+            client.admin.command("ping")
+            return database
 
         client = MongoClient(
-            MONGO_URI,
-            serverSelectionTimeoutMS=10000
+            mongo_uri,
+            serverSelectionTimeoutMS=10000,
+            connectTimeoutMS=10000
         )
 
-        # Test MongoDB connection
+        # Verify MongoDB connection.
         client.admin.command("ping")
 
-        # Select CloudNest database
-        database = client[DATABASE_NAME]
+        database = client[os.getenv("DATABASE_NAME", "cloudnest_db")]
 
-        # Create users collection if it does not exist
+        # Ensure users collection exists.
         if "users" not in database.list_collection_names():
             database.create_collection("users")
 
         print("================================")
         print("MongoDB Connected Successfully!")
-        print(f"Database Name: {DATABASE_NAME}")
+        print(f"Database Name: {database.name}")
         print("Users Collection Ready!")
         print("================================")
 
@@ -47,7 +54,7 @@ def connect_database():
         print("MongoDB Connection Failed!")
         print(f"Error: {error}")
 
-        if client:
+        if client is not None:
             client.close()
 
         client = None
@@ -57,13 +64,19 @@ def connect_database():
 
 
 def get_database():
+    global database
+
+    # Automatically connect when the database is first requested.
+    if database is None:
+        return connect_database()
+
     return database
 
 
 def close_database():
     global client, database
 
-    if client:
+    if client is not None:
         client.close()
 
     client = None
