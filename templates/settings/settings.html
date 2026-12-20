@@ -1,0 +1,870 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Settings | CloudNest</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f7f7fc;
+            font-family: 'Segoe UI', sans-serif;
+            color: #25213b;
+        }
+
+        .dashboard-wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 255px;
+            min-width: 255px;
+            background: #21104f;
+            color: white;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 700;
+            padding: 0 12px;
+            margin-bottom: 42px;
+            letter-spacing: .3px;
+        }
+
+        .brand i {
+            color: #b99aff;
+            margin-right: 9px;
+        }
+
+        .sidebar-label {
+            color: #a99acb;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            padding: 0 13px;
+            margin-bottom: 13px;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 7px;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 12px 14px;
+            color: #d4cbe9;
+            text-decoration: none;
+            border-radius: 9px;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        .sidebar-nav a i {
+            font-size: 17px;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background: #58369c;
+            color: white;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .sidebar-bottom a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #d4cbe9;
+            padding: 12px 14px;
+            text-decoration: none;
+            border-radius: 9px;
+        }
+
+        .sidebar-bottom a:hover {
+            background: #58369c;
+            color: white;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 32px 40px;
+        }
+
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .page-heading h2 {
+            font-size: 27px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .page-heading p {
+            color: #88849a;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .user-avatar {
+            width: 43px;
+            height: 43px;
+            border-radius: 50%;
+            background: #eee5ff;
+            color: #6437b5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .user-info strong {
+            display: block;
+            font-size: 14px;
+        }
+
+        .user-info span {
+            font-size: 12px;
+            color: #9993a8;
+        }
+
+        /* FLASH MESSAGES */
+
+        .alert {
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        /* SETTINGS INTRO */
+
+        .settings-intro {
+            background: linear-gradient(120deg, #4b238e, #8052d4);
+            color: white;
+            padding: 25px 28px;
+            border-radius: 15px;
+            margin-bottom: 28px;
+            box-shadow: 0 8px 22px rgba(80, 43, 150, .12);
+        }
+
+        .settings-intro h4 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .settings-intro p {
+            margin: 0;
+            color: #e5dafa;
+            font-size: 14px;
+        }
+
+        .settings-intro i {
+            font-size: 42px;
+            opacity: .9;
+        }
+
+        /* SETTINGS CARDS */
+
+        .settings-card {
+            background: white;
+            border: 1px solid #eeebf5;
+            border-radius: 14px;
+            padding: 27px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(40, 20, 80, .035);
+        }
+
+        .card-heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding-bottom: 20px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid #f0edf5;
+        }
+
+        .heading-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 11px;
+            background: #f0e9ff;
+            color: #6840b3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .card-heading h5 {
+            font-size: 17px;
+            font-weight: 700;
+            margin: 0 0 4px;
+        }
+
+        .card-heading p {
+            color: #9993a8;
+            font-size: 12px;
+            margin: 0;
+        }
+
+        /* FORM */
+
+        .form-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #49435c;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            min-height: 46px;
+            border: 1px solid #e6e1ef;
+            border-radius: 8px;
+            padding: 10px 13px;
+            font-size: 14px;
+            color: #383149;
+        }
+
+        .form-control:focus {
+            border-color: #7950c8;
+            box-shadow: 0 0 0 3px rgba(121, 80, 200, .10);
+        }
+
+        .form-control::placeholder {
+            color: #b2adbd;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper .form-control {
+            padding-right: 46px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #8d879b;
+            cursor: pointer;
+            font-size: 17px;
+        }
+
+        .password-toggle:hover {
+            color: #6840b3;
+        }
+
+        /* BUTTONS */
+
+        .btn-purple {
+            background: #6439ae;
+            border: none;
+            color: white;
+            padding: 11px 21px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .btn-purple:hover {
+            background: #4e278e;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .security-note {
+            background: #f8f5ff;
+            border: 1px solid #eee6ff;
+            padding: 13px 15px;
+            border-radius: 9px;
+            color: #72658d;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        .security-note i {
+            color: #7549c0;
+            margin-right: 6px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 220px;
+                min-width: 220px;
+            }
+
+            .main-content {
+                padding: 25px 22px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-wrapper {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-width: 100%;
+                padding: 17px;
+            }
+
+            .brand {
+                margin-bottom: 18px;
+            }
+
+            .sidebar-nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .sidebar-nav li {
+                margin: 0;
+            }
+
+            .sidebar-nav a {
+                padding: 9px 11px;
+                font-size: 12px;
+            }
+
+            .sidebar-label {
+                margin-bottom: 9px;
+            }
+
+            .sidebar-bottom {
+                margin-top: 12px;
+            }
+
+            .main-content {
+                padding: 22px 16px;
+            }
+
+            .top-header {
+                align-items: flex-start;
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+
+            .page-heading h2 {
+                font-size: 23px;
+            }
+
+            .settings-card {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .user-profile {
+                width: 100%;
+            }
+
+            .settings-intro {
+                padding: 20px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="dashboard-wrapper">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <i class="bi bi-cloud-fill"></i>CloudNest
+        </div>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <ul class="sidebar-nav">
+
+            <li>
+                <a href="{{ url_for('dashboard.home') }}">
+                    <i class="bi bi-grid"></i> Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('files.my_files') }}">
+                    <i class="bi bi-folder2-open"></i> My Files
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('folders.my_folders') }}">
+                    <i class="bi bi-folder"></i> My Folders
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('recent.recent_files') }}">
+                    <i class="bi bi-clock-history"></i> Recent Files
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('trash.trash_home') }}">
+                    <i class="bi bi-trash"></i> Trash
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('storage.storage_home') }}">
+                    <i class="bi bi-pie-chart"></i> Storage
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('settings.settings_home') }}" class="active">
+                    <i class="bi bi-gear"></i> Settings
+                </a>
+            </li>
+
+        </ul>
+
+        <div class="sidebar-bottom">
+
+            <a href="{{ url_for('auth.logout') }}">
+                <i class="bi bi-box-arrow-left"></i> Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- HEADER -->
+
+        <div class="top-header">
+
+            <div class="page-heading">
+                <h2>Settings</h2>
+                <p>Manage your profile and account security.</p>
+            </div>
+
+            <div class="user-profile">
+
+                <div class="user-avatar">
+                    {{ user_name[:1]|upper }}
+                </div>
+
+                <div class="user-info">
+                    <strong>{{ user_name }}</strong>
+                    <span>CloudNest User</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+
+                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+
+                        {{ message }}
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="alert">
+                        </button>
+
+                    </div>
+
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+
+        <!-- INTRO BANNER -->
+
+        <div class="settings-intro">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <div>
+                    <h4>Account Settings</h4>
+                    <p>Keep your personal information and password up to date.</p>
+                </div>
+
+                <i class="bi bi-sliders2"></i>
+
+            </div>
+
+        </div>
+
+
+        <!-- PROFILE SETTINGS -->
+
+        <section class="settings-card">
+
+            <div class="card-heading">
+
+                <div class="heading-icon">
+                    <i class="bi bi-person"></i>
+                </div>
+
+                <div>
+                    <h5>Profile Information</h5>
+                    <p>Update your personal account information.</p>
+                </div>
+
+            </div>
+
+
+            <form method="POST"
+                  action="{{ url_for('settings.settings_home') }}">
+
+                <input type="hidden"
+                       name="action"
+                       value="update_profile">
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Full Name
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               name="name"
+                               value="{{ user.get('name', '') }}"
+                               placeholder="Enter your full name"
+                               maxlength="100"
+                               required>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Email Address
+                        </label>
+
+                        <input type="email"
+                               class="form-control"
+                               name="email"
+                               value="{{ user.get('email', '') }}"
+                               placeholder="Enter your email address"
+                               maxlength="254"
+                               required>
+
+                    </div>
+
+                </div>
+
+
+                <div class="mt-4">
+
+                    <button type="submit" class="btn btn-purple">
+
+                        <i class="bi bi-check-circle me-1"></i>
+                        Save Changes
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- PASSWORD SETTINGS -->
+
+        <section class="settings-card">
+
+            <div class="card-heading">
+
+                <div class="heading-icon">
+                    <i class="bi bi-shield-lock"></i>
+                </div>
+
+                <div>
+                    <h5>Change Password</h5>
+                    <p>Protect your account with a strong password.</p>
+                </div>
+
+            </div>
+
+
+            <div class="security-note">
+
+                <i class="bi bi-info-circle"></i>
+
+                Your new password must contain at least 8 characters,
+                one uppercase letter, one lowercase letter,
+                one number and one special character.
+
+            </div>
+
+
+            <form method="POST"
+                  action="{{ url_for('settings.settings_home') }}">
+
+                <input type="hidden"
+                       name="action"
+                       value="change_password">
+
+
+                <div class="row g-4">
+
+                    <div class="col-md-12">
+
+                        <label class="form-label">
+                            Current Password
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input type="password"
+                                   class="form-control"
+                                   name="current_password"
+                                   id="current_password"
+                                   placeholder="Enter current password"
+                                   required>
+
+                            <button type="button"
+                                    class="password-toggle"
+                                    onclick="togglePassword('current_password', this)">
+
+                                <i class="bi bi-eye"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            New Password
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input type="password"
+                                   class="form-control"
+                                   name="new_password"
+                                   id="new_password"
+                                   placeholder="Enter new password"
+                                   required>
+
+                            <button type="button"
+                                    class="password-toggle"
+                                    onclick="togglePassword('new_password', this)">
+
+                                <i class="bi bi-eye"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Confirm New Password
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input type="password"
+                                   class="form-control"
+                                   name="confirm_password"
+                                   id="confirm_password"
+                                   placeholder="Confirm new password"
+                                   required>
+
+                            <button type="button"
+                                    class="password-toggle"
+                                    onclick="togglePassword('confirm_password', this)">
+
+                                <i class="bi bi-eye"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="mt-4">
+
+                    <button type="submit" class="btn btn-purple">
+
+                        <i class="bi bi-shield-check me-1"></i>
+                        Update Password
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- ACCOUNT INFORMATION -->
+
+        <section class="settings-card">
+
+            <div class="card-heading">
+
+                <div class="heading-icon">
+                    <i class="bi bi-person-badge"></i>
+                </div>
+
+                <div>
+                    <h5>Account Information</h5>
+                    <p>Your CloudNest account details.</p>
+                </div>
+
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Account Name
+                    </label>
+
+                    <div class="form-control bg-light">
+                        {{ user.get('name', 'Not available') }}
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Registered Email
+                    </label>
+
+                    <div class="form-control bg-light">
+                        {{ user.get('email', 'Not available') }}
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <div class="text-center text-muted small mt-4 mb-2">
+            © 2026 CloudNest. All rights reserved.
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+    function togglePassword(inputId, button) {
+
+        const input = document.getElementById(inputId);
+
+        const icon = button.querySelector("i");
+
+        if (input.type === "password") {
+
+            input.type = "text";
+
+            icon.classList.remove("bi-eye");
+            icon.classList.add("bi-eye-slash");
+
+        } else {
+
+            input.type = "password";
+
+            icon.classList.remove("bi-eye-slash");
+            icon.classList.add("bi-eye");
+
+        }
+
+    }
+
+</script>
+
+</body>
+</html>

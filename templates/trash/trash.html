@@ -1,0 +1,649 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trash | CloudNest</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f7f7fb;
+            font-family: "Segoe UI", sans-serif;
+            color: #25213a;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: #21104f;
+            color: white;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 700;
+            padding: 0 12px;
+            margin-bottom: 42px;
+        }
+
+        .brand i {
+            color: #b99aff;
+            margin-right: 9px;
+        }
+
+        .nav-label {
+            color: #a99bc9;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            padding: 0 12px;
+            margin-bottom: 13px;
+        }
+
+        .sidebar a {
+            text-decoration: none;
+            color: #d9d2eb;
+            padding: 13px 14px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 7px;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #58369c;
+            color: white;
+        }
+
+        .sidebar a i {
+            font-size: 18px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 30px 38px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .page-title {
+            font-size: 27px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            background: #ede5ff;
+            color: #6139a5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .page-heading h2 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .page-heading p {
+            color: #858197;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .btn-purple {
+            background: #6139a5;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 11px 18px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .btn-purple:hover {
+            background: #4c278b;
+            color: white;
+        }
+
+        .warning-box {
+            background: #fff8e8;
+            border: 1px solid #f5e4bb;
+            border-radius: 12px;
+            padding: 15px 18px;
+            color: #806020;
+            font-size: 13px;
+            margin-bottom: 24px;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 15px;
+            padding: 22px;
+            box-shadow: 0 3px 18px rgba(30, 20, 70, .04);
+        }
+
+        .search-box {
+            position: relative;
+            max-width: 350px;
+            margin-bottom: 22px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 14px;
+            top: 12px;
+            color: #9992aa;
+        }
+
+        .search-box input {
+            padding: 11px 14px 11px 40px;
+            border: 1px solid #e9e6ef;
+            border-radius: 9px;
+            font-size: 13px;
+        }
+
+        .table {
+            vertical-align: middle;
+            margin-bottom: 0;
+        }
+
+        .table thead th {
+            background: #faf9fc;
+            color: #898398;
+            font-size: 11px;
+            letter-spacing: .7px;
+            padding: 15px 12px;
+            border-bottom: 1px solid #eeeaf4;
+        }
+
+        .table tbody td {
+            padding: 16px 12px;
+            font-size: 13px;
+            border-bottom: 1px solid #f1eef5;
+        }
+
+        .file-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
+            background: #f0eaff;
+            color: #7046bd;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            margin-right: 10px;
+        }
+
+        .file-name {
+            font-weight: 600;
+            color: #302943;
+        }
+
+        .file-subtitle {
+            color: #9993a6;
+            font-size: 11px;
+            margin-top: 3px;
+        }
+
+        .action-btn {
+            border: 1px solid #e9e5f0;
+            background: white;
+            color: #5b3b92;
+            border-radius: 7px;
+            padding: 7px 10px;
+            font-size: 12px;
+        }
+
+        .action-btn:hover {
+            background: #f3effb;
+        }
+
+        .delete-btn {
+            color: #dc3545;
+        }
+
+        .delete-btn:hover {
+            background: #fff0f0;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 75px 15px;
+        }
+
+        .empty-icon {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            background: #f1ebfc;
+            color: #7650b6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 37px;
+            margin: 0 auto 20px;
+        }
+
+        .empty-state h4 {
+            font-weight: 700;
+            font-size: 19px;
+        }
+
+        .empty-state p {
+            color: #9993a6;
+            font-size: 13px;
+        }
+
+        .flash-messages {
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 75px;
+                padding: 22px 10px;
+            }
+
+            .brand {
+                font-size: 0;
+                text-align: center;
+                padding: 0;
+            }
+
+            .brand i {
+                font-size: 25px;
+                margin: 0;
+            }
+
+            .nav-label,
+            .sidebar a span {
+                display: none;
+            }
+
+            .sidebar a {
+                justify-content: center;
+                padding: 13px 5px;
+            }
+
+            .sidebar a i {
+                font-size: 20px;
+            }
+
+            .main-content {
+                margin-left: 75px;
+                padding: 25px 18px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .main-content {
+                padding: 20px 12px;
+            }
+
+            .page-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .topbar {
+                gap: 10px;
+            }
+
+            .user-profile span {
+                display: none;
+            }
+
+            .content-card {
+                padding: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <i class="bi bi-cloud-check-fill"></i> CloudNest
+        </div>
+
+        <div class="nav-label">MAIN MENU</div>
+
+        <a href="{{ url_for('dashboard.home') }}">
+            <i class="bi bi-grid"></i><span>Dashboard</span>
+        </a>
+
+        <a href="{{ url_for('files.my_files') }}">
+            <i class="bi bi-folder2-open"></i><span>My Files</span>
+        </a>
+
+        <a href="{{ url_for('folders.my_folders') }}">
+            <i class="bi bi-folder"></i><span>My Folders</span>
+        </a>
+
+        <a href="{{ url_for('recent.recent_files') }}">
+            <i class="bi bi-clock-history"></i><span>Recent Files</span>
+        </a>
+
+        <a href="{{ url_for('trash.trash_home') }}" class="active">
+            <i class="bi bi-trash"></i><span>Trash</span>
+        </a>
+
+        <a href="{{ url_for('storage.storage_home') }}">
+            <i class="bi bi-pie-chart"></i><span>Storage</span>
+        </a>
+
+        <a href="{{ url_for('settings.settings_home') }}">
+            <i class="bi bi-gear"></i><span>Settings</span>
+        </a>
+
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('auth.logout') }}">
+                <i class="bi bi-box-arrow-left"></i><span>Logout</span>
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <h1 class="page-title">Trash</h1>
+
+            <div class="user-profile">
+                <div class="avatar">
+                    {{ user_name[0]|upper }}
+                </div>
+                <span class="fw-semibold">{{ user_name }}</span>
+            </div>
+
+        </div>
+
+
+        <!-- FLASH MESSAGES -->
+
+        <div class="flash-messages">
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+        </div>
+
+
+        <!-- PAGE HEADING -->
+
+        <div class="page-heading">
+
+            <div>
+                <h2>Deleted Files</h2>
+                <p>Manage your deleted files and restore them whenever needed.</p>
+            </div>
+
+            {% if files %}
+                <form method="POST"
+                      action="{{ url_for('trash.empty_trash') }}"
+                      onsubmit="return confirm('Are you sure you want to permanently delete all files in Trash? This cannot be undone.');">
+
+                    <button type="submit" class="btn btn-danger btn-sm rounded-3 px-3 py-2">
+                        <i class="bi bi-trash3 me-1"></i> Empty Trash
+                    </button>
+
+                </form>
+            {% endif %}
+
+        </div>
+
+
+        <!-- WARNING -->
+
+        <div class="warning-box">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            Files in Trash can be restored. Permanently deleted files cannot be recovered.
+        </div>
+
+
+        <!-- TRASH CONTENT -->
+
+        <div class="content-card">
+
+            {% if files %}
+
+                <div class="search-box">
+                    <i class="bi bi-search"></i>
+                    <input type="text"
+                           id="trashSearch"
+                           class="form-control"
+                           placeholder="Search deleted files...">
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="table" id="trashTable">
+
+                        <thead>
+                            <tr>
+                                <th>FILE NAME</th>
+                                <th>FILE SIZE</th>
+                                <th>DELETED DATE</th>
+                                <th class="text-end">ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for file in files %}
+
+                                {% set extension = file.extension|default('file')|lower %}
+
+                                <tr class="trash-row">
+
+                                    <td>
+                                        <div class="d-flex align-items-center">
+
+                                            <div class="file-icon">
+                                                {% if extension in ['png', 'jpg', 'jpeg', 'gif', 'webp'] %}
+                                                    <i class="bi bi-file-earmark-image"></i>
+                                                {% elif extension == 'pdf' %}
+                                                    <i class="bi bi-file-earmark-pdf"></i>
+                                                {% elif extension in ['doc', 'docx'] %}
+                                                    <i class="bi bi-file-earmark-word"></i>
+                                                {% elif extension in ['xls', 'xlsx'] %}
+                                                    <i class="bi bi-file-earmark-excel"></i>
+                                                {% elif extension in ['ppt', 'pptx'] %}
+                                                    <i class="bi bi-file-earmark-ppt"></i>
+                                                {% elif extension == 'zip' %}
+                                                    <i class="bi bi-file-earmark-zip"></i>
+                                                {% else %}
+                                                    <i class="bi bi-file-earmark"></i>
+                                                {% endif %}
+                                            </div>
+
+                                            <div>
+                                                <div class="file-name">
+                                                    {{ file.original_name }}
+                                                </div>
+                                                <div class="file-subtitle">
+                                                    {{ extension|upper }} File
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        {{ "%.2f"|format(file.file_size / (1024 * 1024)) }} MB
+                                    </td>
+
+                                    <td>
+                                        {% if file.deleted_at %}
+                                            {{ file.deleted_at.strftime('%d %b %Y, %I:%M %p') }}
+                                        {% else %}
+                                            —
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex justify-content-end gap-2">
+
+                                            <form method="POST"
+                                                  action="{{ url_for('trash.restore_file', file_id=file._id) }}">
+
+                                                <button type="submit" class="action-btn">
+                                                    <i class="bi bi-arrow-counterclockwise me-1"></i> Restore
+                                                </button>
+
+                                            </form>
+
+                                            <form method="POST"
+                                                  action="{{ url_for('trash.permanent_delete', file_id=file._id) }}"
+                                                  onsubmit="return confirm('Permanently delete this file? This cannot be undone.');">
+
+                                                <button type="submit" class="action-btn delete-btn">
+                                                    <i class="bi bi-trash3 me-1"></i> Delete
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div id="noSearchResults" class="text-center text-muted py-4 d-none">
+                    No matching files found.
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        <i class="bi bi-trash3"></i>
+                    </div>
+
+                    <h4>Your Trash is Empty</h4>
+
+                    <p>Deleted files will appear here. You can restore them or permanently remove them.</p>
+
+                    <a href="{{ url_for('files.my_files') }}" class="btn btn-purple mt-2">
+                        <i class="bi bi-folder2-open me-2"></i> Browse My Files
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const searchInput = document.getElementById("trashSearch");
+
+        if (searchInput) {
+            searchInput.addEventListener("input", function () {
+
+                const searchValue = this.value.toLowerCase();
+                const rows = document.querySelectorAll(".trash-row");
+
+                let visibleCount = 0;
+
+                rows.forEach(function (row) {
+
+                    const fileName = row.innerText.toLowerCase();
+                    const isVisible = fileName.includes(searchValue);
+
+                    row.style.display = isVisible ? "" : "none";
+
+                    if (isVisible) {
+                        visibleCount++;
+                    }
+
+                });
+
+                const noResults = document.getElementById("noSearchResults");
+
+                if (noResults) {
+                    noResults.classList.toggle("d-none", visibleCount !== 0);
+                }
+
+            });
+        }
+    </script>
+
+</body>
+</html>

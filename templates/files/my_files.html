@@ -1,0 +1,524 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Files | CloudNest</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #f5f6fb;
+            font-family: Arial, sans-serif;
+            color: #21164f;
+        }
+
+        .sidebar {
+            width: 270px;
+            min-height: 100vh;
+            background: #21104f;
+            color: white;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding: 35px 22px;
+        }
+
+        .brand {
+            font-size: 27px;
+            font-weight: bold;
+            margin: 10px 15px 55px;
+        }
+
+        .brand i {
+            color: #b58aff;
+            margin-right: 10px;
+        }
+
+        .sidebar-label {
+            color: #b8a9d5;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin: 25px 15px 12px;
+        }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: #ddd3f1;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 7px;
+            font-size: 16px;
+        }
+
+        .sidebar a i {
+            margin-right: 13px;
+            font-size: 19px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #5832a0;
+            color: white;
+        }
+
+        .main-content {
+            margin-left: 270px;
+            padding: 35px 45px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .topbar h2 {
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .topbar p {
+            color: #9994a8;
+            margin: 5px 0 0;
+        }
+
+        .upload-card,
+        .files-card {
+            background: white;
+            border-radius: 18px;
+            padding: 28px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(40, 25, 80, 0.04);
+        }
+
+        .upload-area {
+            border: 2px dashed #cbb7f5;
+            border-radius: 15px;
+            padding: 35px 20px;
+            text-align: center;
+            background: #faf8ff;
+        }
+
+        .upload-area i {
+            font-size: 42px;
+            color: #8050d5;
+        }
+
+        .upload-area h5 {
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        .upload-area p {
+            color: #9994a8;
+        }
+
+        .btn-purple {
+            background: #8050d5;
+            color: white;
+            border: none;
+            padding: 11px 25px;
+            border-radius: 9px;
+            font-weight: bold;
+        }
+
+        .btn-purple:hover {
+            background: #6337b2;
+            color: white;
+        }
+
+        .table th {
+            color: #9994a8;
+            font-size: 13px;
+            font-weight: 600;
+            border-bottom: 1px solid #eee;
+        }
+
+        .table td {
+            padding-top: 18px;
+            padding-bottom: 18px;
+            vertical-align: middle;
+        }
+
+        .file-icon {
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #f0eaff;
+            color: #8050d5;
+            border-radius: 10px;
+            margin-right: 10px;
+            font-size: 19px;
+        }
+
+        .action-link {
+            text-decoration: none;
+            font-size: 18px;
+            margin: 0 7px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 45px 15px;
+            color: #9994a8;
+        }
+
+        .empty-state i {
+            font-size: 50px;
+            color: #c7b5ed;
+        }
+
+        .folder-badge {
+            display: inline-block;
+            background: #f0eaff;
+            color: #7044bd;
+            padding: 6px 10px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .root-badge {
+            background: #f1f2f6;
+            color: #77758a;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 75px;
+                padding: 25px 10px;
+            }
+
+            .brand {
+                font-size: 0;
+                margin: 10px 8px 45px;
+            }
+
+            .brand i {
+                font-size: 28px;
+            }
+
+            .sidebar-label {
+                display: none;
+            }
+
+            .sidebar a {
+                text-align: center;
+                font-size: 0;
+                padding: 15px 5px;
+            }
+
+            .sidebar a i {
+                font-size: 21px;
+                margin: 0;
+            }
+
+            .main-content {
+                margin-left: 75px;
+                padding: 25px 15px;
+            }
+
+            .topbar h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <i class="bi bi-cloud-fill"></i>CloudNest
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <a href="{{ url_for('dashboard.home') }}">
+            <i class="bi bi-grid"></i>Dashboard
+        </a>
+
+        <a href="{{ url_for('files.my_files') }}" class="active">
+            <i class="bi bi-folder2"></i>My Files
+        </a>
+
+        <a href="{{ url_for('folders.my_folders') }}">
+            <i class="bi bi-folder"></i>My Folders
+        </a>
+
+        <a href="{{ url_for('recent.recent_files') }}">
+            <i class="bi bi-clock-history"></i>Recent Files
+        </a>
+
+        <a href="{{ url_for('trash.trash_home') }}">
+            <i class="bi bi-trash"></i>Trash
+        </a>
+
+        <div class="sidebar-label">PREFERENCES</div>
+
+        <a href="{{ url_for('storage.storage_home') }}">
+            <i class="bi bi-cloud-arrow-up"></i>Storage
+        </a>
+
+        <a href="{{ url_for('settings.settings_home') }}">
+            <i class="bi bi-gear"></i>Settings
+        </a>
+
+        <a href="{{ url_for('auth.logout') }}">
+            <i class="bi bi-box-arrow-right"></i>Logout
+        </a>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <div class="topbar">
+            <div>
+                <h2>My Files</h2>
+                <p>Upload and manage your personal cloud files.</p>
+            </div>
+
+            <div class="text-end">
+                <strong>{{ session.get('user_name', 'User') }}</strong>
+                <div class="text-muted small">CloudNest User</div>
+            </div>
+        </div>
+
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- UPLOAD SECTION -->
+        <section class="upload-card">
+
+            <h4 class="fw-bold mb-4">Upload New File</h4>
+
+            <form
+                action="{{ url_for('files.upload_file') }}"
+                method="POST"
+                enctype="multipart/form-data"
+            >
+
+                <div class="upload-area">
+
+                    <i class="bi bi-cloud-arrow-up"></i>
+
+                    <h5>Upload your files to CloudNest</h5>
+
+                    <p>Select a file from your computer to get started.</p>
+
+                    <input
+                        type="file"
+                        name="file"
+                        class="form-control mt-3 mb-3"
+                        required
+                    >
+
+                    <div class="text-start mb-3">
+
+                        <label for="folder_id" class="form-label fw-bold">
+                            <i class="bi bi-folder me-2"></i>
+                            Select Destination Folder
+                        </label>
+
+                        <select
+                            name="folder_id"
+                            id="folder_id"
+                            class="form-select"
+                        >
+                            <option value="">My Files (Root)</option>
+
+                            {% for folder in folders %}
+                                <option value="{{ folder._id }}">
+                                    {{ folder.name }}
+                                </option>
+                            {% endfor %}
+
+                        </select>
+
+                        <small class="text-muted">
+                            Choose a folder or keep My Files (Root) selected.
+                        </small>
+
+                    </div>
+
+                    <button type="submit" class="btn btn-purple">
+                        <i class="bi bi-upload me-2"></i>Upload File
+                    </button>
+
+                </div>
+
+                <small class="text-muted d-block mt-3">
+                    Maximum file size: 50 MB. Supported file types are configured in CloudNest.
+                </small>
+
+            </form>
+
+        </section>
+
+        <!-- FILES TABLE -->
+        <section class="files-card">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <div>
+                    <h4 class="fw-bold mb-1">All Files</h4>
+                    <p class="text-muted mb-0">Manage your uploaded documents.</p>
+                </div>
+
+                <span class="badge text-bg-light">
+                    {{ files|length }} Files
+                </span>
+
+            </div>
+
+            {% if files %}
+
+                <div class="table-responsive">
+
+                    <table class="table align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>FILE NAME</th>
+                                <th>FOLDER</th>
+                                <th>SIZE</th>
+                                <th>UPLOAD DATE</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for file in files %}
+
+                                <tr>
+
+                                    <td>
+                                        <span class="file-icon">
+                                            <i class="bi bi-file-earmark"></i>
+                                        </span>
+
+                                        <strong>{{ file.original_name }}</strong>
+                                    </td>
+
+                                    <td>
+
+                                        {% if file.folder_id %}
+
+                                            {% set matching_folder = namespace(name='Folder') %}
+
+                                            {% for folder in folders %}
+                                                {% if folder._id|string == file.folder_id %}
+                                                    {% set matching_folder.name = folder.name %}
+                                                {% endif %}
+                                            {% endfor %}
+
+                                            <span class="folder-badge">
+                                                <i class="bi bi-folder me-1"></i>
+                                                {{ matching_folder.name }}
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="folder-badge root-badge">
+                                                My Files
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+                                    <td>
+                                        {{ "%.2f"|format(file.file_size / 1024) }} KB
+                                    </td>
+
+                                    <td>
+                                        {{ file.uploaded_at.strftime('%d %b %Y') if file.uploaded_at else 'N/A' }}
+                                    </td>
+
+                                    <td>
+
+                                        <a
+                                            href="{{ url_for('files.download_file', file_id=file._id) }}"
+                                            class="action-link text-primary"
+                                            title="Download"
+                                        >
+                                            <i class="bi bi-download"></i>
+                                        </a>
+
+                                        <form
+                                            action="{{ url_for('files.delete_file', file_id=file._id) }}"
+                                            method="POST"
+                                            class="d-inline"
+                                            onsubmit="return confirm('Move this file to Trash?')"
+                                        >
+
+                                            <button
+                                                type="submit"
+                                                class="btn btn-link text-danger p-0 action-link"
+                                                title="Delete"
+                                            >
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+
+                                        </form>
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+
+                    <i class="bi bi-folder2-open"></i>
+
+                    <h5 class="fw-bold mt-3">No Files Yet</h5>
+
+                    <p>Your uploaded files will appear here.</p>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

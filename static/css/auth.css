@@ -1,0 +1,525 @@
+
+/* ==========================================
+   GLOBAL STYLES
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f7f7fc;
+    color: #25213b;
+    min-height: 100vh;
+}
+
+
+/* ==========================================
+   AUTH PAGE LAYOUT
+========================================== */
+
+.auth-wrapper,
+.auth-container {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background: #ffffff;
+}
+
+
+/* ==========================================
+   LEFT INFORMATION PANEL
+========================================== */
+
+.auth-info,
+.auth-left {
+    width: 45%;
+    min-height: 100vh;
+    padding: 55px 65px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #ffffff;
+    background: linear-gradient(
+        145deg,
+        #21104f 0%,
+        #5424a8 48%,
+        #8b45e8 100%
+    );
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-info::before,
+.auth-left::before {
+    content: "";
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.07);
+    top: -120px;
+    right: -130px;
+}
+
+.auth-info::after,
+.auth-left::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    bottom: -100px;
+    left: -100px;
+}
+
+.brand,
+.auth-brand {
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    position: relative;
+    z-index: 1;
+}
+
+.info-content,
+.auth-left-content {
+    max-width: 500px;
+    position: relative;
+    z-index: 1;
+}
+
+.info-content h1,
+.auth-left-content h1 {
+    font-size: 48px;
+    font-weight: 750;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.info-content p,
+.auth-left-content p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 14px;
+}
+
+.info-footer {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.75);
+    position: relative;
+    z-index: 1;
+}
+
+
+/* ==========================================
+   RIGHT FORM SECTION
+========================================== */
+
+.auth-form-section,
+.auth-right {
+    width: 55%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 30px;
+    background: #ffffff;
+}
+
+.auth-card,
+.auth-form-container {
+    width: 100%;
+    max-width: 440px;
+}
+
+.auth-card h2,
+.auth-form-container h2 {
+    color: #21104f;
+    font-size: 32px;
+    font-weight: 750;
+    margin-bottom: 10px;
+}
+
+.subtitle,
+.auth-form-container > p {
+    color: #77748a;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+
+/* ==========================================
+   FORM LABELS AND INPUTS
+========================================== */
+
+.form-label {
+    color: #302b43;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-control {
+    min-height: 49px;
+    border: 1px solid #e1deeb;
+    border-radius: 9px;
+    padding: 12px 15px;
+    font-size: 14px;
+    color: #302b43;
+    background-color: #ffffff;
+    transition: all 0.25s ease;
+}
+
+.form-control::placeholder {
+    color: #aaa6b7;
+}
+
+.form-control:focus {
+    border-color: #7542d8;
+    box-shadow: 0 0 0 3px rgba(117, 66, 216, 0.12);
+    outline: none;
+}
+
+
+/* ==========================================
+   PASSWORD INPUT AND SHOW/HIDE BUTTON
+========================================== */
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper .form-control {
+    padding-right: 48px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #777;
+    font-size: 19px;
+    cursor: pointer;
+    padding: 4px;
+    z-index: 2;
+}
+
+.password-toggle:hover {
+    color: #6c3ce9;
+}
+
+.password-toggle:focus {
+    outline: none;
+    color: #6c3ce9;
+}
+
+
+/* ==========================================
+   LIVE PASSWORD REQUIREMENTS
+========================================== */
+
+.password-rules {
+    background: #f8f7fc;
+    border: 1px solid #e9e5f5;
+    border-radius: 10px;
+    padding: 14px 16px;
+}
+
+.password-rules p {
+    color: #333;
+}
+
+.password-rules .rule {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 8px;
+    transition: color 0.2s ease;
+}
+
+.password-rules .rule:last-child {
+    margin-bottom: 0;
+}
+
+.password-rules .rule i {
+    font-size: 14px;
+}
+
+.password-rules .rule.valid {
+    color: #198754;
+    font-weight: 500;
+}
+
+.password-rules .rule.valid i {
+    color: #198754;
+}
+
+
+/* ==========================================
+   AUTH BUTTON
+========================================== */
+
+.auth-btn,
+.btn-primary {
+    min-height: 49px;
+    border: none;
+    border-radius: 9px;
+    color: #ffffff;
+    background: linear-gradient(110deg, #6332c8, #8b45e8);
+    font-size: 15px;
+    font-weight: 650;
+    transition: all 0.25s ease;
+}
+
+.auth-btn:hover,
+.btn-primary:hover {
+    color: #ffffff;
+    background: linear-gradient(110deg, #4c23a8, #7134d0);
+    transform: translateY(-1px);
+    box-shadow: 0 7px 18px rgba(99, 50, 200, 0.2);
+}
+
+
+/* ==========================================
+   LINKS
+========================================== */
+
+.auth-switch {
+    color: #77748a;
+    font-size: 14px;
+    text-align: center;
+    margin-top: 25px;
+}
+
+.auth-switch a,
+.auth-form-container a {
+    color: #6c3ce9;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-switch a:hover,
+.auth-form-container a:hover {
+    color: #4b20bd;
+    text-decoration: underline;
+}
+
+.forgot-password-link {
+    color: #6c3ce9;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.forgot-password-link:hover {
+    color: #4b20bd;
+    text-decoration: underline;
+}
+
+
+/* ==========================================
+   ALERT MESSAGES
+========================================== */
+
+.alert {
+    border: none;
+    border-radius: 9px;
+    font-size: 13px;
+    padding: 12px 15px;
+    margin-bottom: 18px;
+}
+
+.alert-success {
+    color: #146c43;
+    background: #d1e7dd;
+}
+
+.alert-danger {
+    color: #842029;
+    background: #f8d7da;
+}
+
+.alert-warning {
+    color: #664d03;
+    background: #fff3cd;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 992px) {
+
+    .auth-info,
+    .auth-left {
+        padding: 45px 35px;
+    }
+
+    .info-content h1,
+    .auth-left-content h1 {
+        font-size: 38px;
+    }
+
+    .auth-card,
+    .auth-form-container {
+        max-width: 400px;
+    }
+}
+
+
+@media (max-width: 768px) {
+
+    .auth-wrapper,
+    .auth-container {
+        flex-direction: column;
+    }
+
+    .auth-info,
+    .auth-left {
+        width: 100%;
+        min-height: 270px;
+        padding: 30px 25px;
+        gap: 35px;
+    }
+
+    .info-content h1,
+    .auth-left-content h1 {
+        font-size: 32px;
+    }
+
+    .info-content p,
+    .auth-left-content p {
+        font-size: 14px;
+    }
+
+    .info-footer {
+        font-size: 12px;
+    }
+
+    .auth-form-section,
+    .auth-right {
+        width: 100%;
+        min-height: auto;
+        padding: 45px 22px;
+    }
+
+    .auth-card,
+    .auth-form-container {
+        max-width: 500px;
+    }
+
+    .auth-card h2,
+    .auth-form-container h2 {
+        font-size: 28px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .auth-info,
+    .auth-left {
+        min-height: 240px;
+        padding: 25px 20px;
+    }
+
+    .brand,
+    .auth-brand {
+        font-size: 23px;
+    }
+
+    .info-content h1,
+    .auth-left-content h1 {
+        font-size: 28px;
+    }
+
+    .auth-form-section,
+    .auth-right {
+        padding: 35px 18px;
+    }
+
+    .auth-card h2,
+    .auth-form-container h2 {
+        font-size: 25px;
+    }
+
+    .password-rules {
+        padding: 12px;
+    }
+}
+
+/* ==========================================
+   SIGNUP PAGE - VERTICAL ALIGNMENT FIX
+========================================== */
+
+.auth-container .auth-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 45px 30px 40px;
+    min-height: 100vh;
+}
+
+.auth-container .auth-form-container {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+/* Signup heading spacing */
+.auth-container .auth-form-container h2 {
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+/* Mobile adjustment */
+@media (max-width: 768px) {
+    .auth-container .auth-right {
+        padding: 35px 22px;
+    }
+
+    .auth-container .auth-form-container {
+        max-width: 100%;
+    }
+}
+
+/* ==========================================
+   LEFT PURPLE PANEL - CONTENT POSITION FIX
+========================================== */
+
+.auth-container .auth-left {
+    justify-content: flex-start;
+}
+
+.auth-container .auth-left-content {
+    margin-top: 150px;
+    margin-bottom: 0;
+}
+
+/* Keep footer at the bottom */
+.auth-container .auth-left .info-footer {
+    margin-top: auto;
+}
+
+/* Responsive adjustment */
+@media (max-width: 768px) {
+    .auth-container .auth-left-content {
+        margin-top: 35px;
+    }
+}

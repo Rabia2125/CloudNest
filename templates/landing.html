@@ -1,0 +1,1149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CloudNest | Your Files. Your Space. Your Cloud.</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #090612;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            padding: 20px 0;
+            background: rgba(9, 6, 18, 0.88);
+            backdrop-filter: blur(15px);
+        }
+
+        .navbar-brand {
+            font-size: 25px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .navbar-brand span {
+            color: #ad78ff;
+        }
+
+        .navbar-nav .nav-link {
+            color: #c8c3d4;
+            margin: 0 12px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #c49aff;
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(100deg, #8c45ed, #d45ce8);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 9px;
+            font-weight: 600;
+            border: none;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary-custom:hover {
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(170, 75, 235, 0.3);
+        }
+
+        .btn-outline-custom {
+            border: 1px solid #76549c;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 9px;
+            font-weight: 600;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .btn-outline-custom:hover {
+            background: rgba(151, 91, 222, 0.15);
+            color: white;
+            border-color: #b78aff;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 750px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 110px 0 90px;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 550px;
+            height: 550px;
+            background: rgba(123, 55, 220, 0.18);
+            filter: blur(140px);
+            border-radius: 50%;
+            top: 30px;
+            left: -180px;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            background: rgba(210, 65, 220, 0.12);
+            filter: blur(130px);
+            border-radius: 50%;
+            right: -150px;
+            bottom: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 9px 17px;
+            border: 1px solid rgba(180, 130, 255, 0.3);
+            background: rgba(125, 70, 190, 0.13);
+            color: #d4adff;
+            border-radius: 30px;
+            font-size: 12px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 6vw, 70px);
+            font-weight: 800;
+            line-height: 1.13;
+            letter-spacing: -2.5px;
+            margin-bottom: 25px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(100deg, #b98aff, #ed8cf4);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: #aaa3bb;
+            font-size: 16px;
+            line-height: 1.9;
+            max-width: 520px;
+            margin-bottom: 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero-note {
+            color: #827b91;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+
+        /* DASHBOARD PREVIEW */
+
+        .preview-wrapper {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+        }
+
+        .dashboard-preview {
+            background: #171222;
+            border: 1px solid rgba(180, 130, 255, 0.2);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.45);
+            transform: perspective(1000px) rotateY(-5deg);
+        }
+
+        .preview-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .preview-logo {
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .preview-logo span {
+            color: #b68aff;
+        }
+
+        .preview-avatar {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, #914ce8, #d76be5);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+        }
+
+        .preview-welcome {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .preview-subtitle {
+            color: #8f879f;
+            font-size: 11px;
+            margin-bottom: 20px;
+        }
+
+        .preview-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .preview-stat {
+            background: #211a30;
+            border: 1px solid #352747;
+            padding: 13px;
+            border-radius: 11px;
+        }
+
+        .preview-stat i {
+            color: #bd8aff;
+            font-size: 17px;
+        }
+
+        .preview-stat h5 {
+            font-size: 18px;
+            margin: 10px 0 3px;
+            font-weight: 700;
+        }
+
+        .preview-stat small {
+            color: #928aa0;
+            font-size: 10px;
+        }
+
+        .preview-files {
+            background: #211a30;
+            border: 1px solid #352747;
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        .preview-files h6 {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .file-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #352b43;
+            font-size: 11px;
+        }
+
+        .file-row:last-child {
+            border: none;
+        }
+
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .file-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .pdf-icon {
+            background: rgba(240, 80, 90, 0.15);
+            color: #ff7d85;
+        }
+
+        .image-icon {
+            background: rgba(75, 150, 255, 0.15);
+            color: #76b5ff;
+        }
+
+        .zip-icon {
+            background: rgba(230, 170, 70, 0.15);
+            color: #f3bd67;
+        }
+
+        .file-size {
+            color: #928aa0;
+        }
+
+        /* SECTION GENERAL */
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-tag {
+            color: #c18cff;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(30px, 4vw, 43px);
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .section-heading p {
+            color: #a49caf;
+            max-width: 600px;
+            margin: auto;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* FEATURES */
+
+        .features-section {
+            background: #100b1b;
+        }
+
+        .feature-card {
+            height: 100%;
+            padding: 30px;
+            background: #191326;
+            border: 1px solid #30233e;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: #9258d6;
+            box-shadow: 0 15px 35px rgba(130, 65, 210, 0.1);
+        }
+
+        .feature-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #7140bb, #a44bd0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            margin-bottom: 22px;
+        }
+
+        .feature-card h5 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #a49caf;
+            font-size: 13px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* HOW IT WORKS */
+
+        .step-card {
+            text-align: center;
+            padding: 25px;
+        }
+
+        .step-number {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 22px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #713ac0, #ce5cdb);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .step-card h5 {
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .step-card p {
+            color: #a49caf;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* ABOUT */
+
+        .about-section {
+            background: #100b1b;
+        }
+
+        .about-box {
+            padding: 40px;
+            background: linear-gradient(135deg, #211530, #171020);
+            border: 1px solid #39264d;
+            border-radius: 20px;
+        }
+
+        .about-box h2 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .about-box p {
+            color: #b1a9be;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .about-point {
+            color: #d7c8eb;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        .about-point i {
+            color: #c28aff;
+            margin-right: 9px;
+        }
+
+        .about-visual {
+            min-height: 280px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .about-visual i {
+            font-size: 130px;
+            color: #b68aff;
+            filter: drop-shadow(0 15px 35px rgba(170, 90, 255, 0.3));
+        }
+
+        /* CTA */
+
+        .cta-section {
+            padding: 90px 0;
+        }
+
+        .cta-box {
+            text-align: center;
+            padding: 65px 25px;
+            border-radius: 22px;
+            background: linear-gradient(120deg, #49247b, #7a35a5, #a342a5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-box h2 {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .cta-box p {
+            color: #eee0f7;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .cta-box .btn {
+            background: white;
+            color: #622a91;
+            padding: 13px 28px;
+            font-weight: 700;
+            border-radius: 9px;
+        }
+
+        .cta-box .btn:hover {
+            background: #f2e9fa;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #07040d;
+            padding: 45px 0 25px;
+            border-top: 1px solid #241a30;
+        }
+
+        .footer-brand {
+            font-size: 23px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .footer-brand span {
+            color: #b68aff;
+        }
+
+        .footer-text {
+            color: #928a9e;
+            font-size: 12px;
+            line-height: 1.8;
+            margin-top: 15px;
+            max-width: 350px;
+        }
+
+        .footer-links a {
+            color: #aaa1b5;
+            font-size: 13px;
+            margin-left: 18px;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #c18cff;
+        }
+
+        .copyright {
+            border-top: 1px solid #241a30;
+            margin-top: 30px;
+            padding-top: 20px;
+            color: #777080;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 991px) {
+            .hero {
+                padding: 120px 0 70px;
+            }
+
+            .hero-content {
+                text-align: center;
+                margin-bottom: 40px;
+            }
+
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .preview-wrapper {
+                max-width: 600px;
+                margin: auto;
+            }
+
+            .dashboard-preview {
+                transform: none;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .preview-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .section-padding {
+                padding: 70px 0;
+            }
+
+            .about-box {
+                padding: 25px;
+            }
+
+            .footer-links a {
+                margin: 0 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+
+            <a class="navbar-brand" href="{{ url_for('home') }}">
+                <i class="bi bi-cloud-fill"></i>
+                Cloud<span>Nest</span>
+            </a>
+
+            <button class="navbar-toggler bg-light" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mainNavbar"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#how-it-works">How It Works</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                </ul>
+
+                <div class="d-flex gap-2 mt-3 mt-lg-0">
+                    <a href="{{ url_for('auth.login') }}"
+                       class="btn btn-outline-custom">
+                        Login
+                    </a>
+
+                    <a href="{{ url_for('auth.signup') }}"
+                       class="btn btn-primary-custom">
+                        Get Started
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+
+        <div class="container">
+            <div class="row align-items-center">
+
+                <div class="col-lg-6 hero-content">
+
+                    <div class="hero-badge">
+                        <i class="bi bi-stars"></i>
+                        YOUR PERSONAL CLOUD STORAGE
+                    </div>
+
+                    <h1>
+                        Your Files.<br>
+                        Your Space.<br>
+                        <span class="gradient-text">Your Cloud.</span>
+                    </h1>
+
+                    <p>
+                        Store, organize, and access your important files
+                        in one simple and secure place. CloudNest makes
+                        managing your digital world easier than ever.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="{{ url_for('auth.signup') }}"
+                           class="btn-primary-custom">
+                            Get Started
+                            <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+
+                        <a href="#features" class="btn-outline-custom">
+                            Explore Features
+                        </a>
+                    </div>
+
+                    <div class="hero-note">
+                        <i class="bi bi-shield-check me-2"></i>
+                        A simple space for your digital life.
+                    </div>
+
+                </div>
+
+                <!-- DASHBOARD PREVIEW -->
+
+                <div class="col-lg-6">
+
+                    <div class="preview-wrapper">
+
+                        <div class="dashboard-preview">
+
+                            <div class="preview-top">
+                                <div class="preview-logo">
+                                    <i class="bi bi-cloud-fill"></i>
+                                    Cloud<span>Nest</span>
+                                </div>
+
+                                <div class="preview-avatar">U</div>
+                            </div>
+
+                            <div class="preview-welcome">
+                                Welcome Back!
+                            </div>
+
+                            <div class="preview-subtitle">
+                                Here's an overview of your cloud space.
+                            </div>
+
+                            <div class="preview-stats">
+
+                                <div class="preview-stat">
+                                    <i class="bi bi-file-earmark"></i>
+                                    <h5>128</h5>
+                                    <small>Total Files</small>
+                                </div>
+
+                                <div class="preview-stat">
+                                    <i class="bi bi-folder"></i>
+                                    <h5>24</h5>
+                                    <small>Folders</small>
+                                </div>
+
+                                <div class="preview-stat">
+                                    <i class="bi bi-cloud-check"></i>
+                                    <h5>2.4 GB</h5>
+                                    <small>Storage Used</small>
+                                </div>
+
+                            </div>
+
+                            <div class="preview-files">
+
+                                <h6>
+                                    <i class="bi bi-clock-history me-2"></i>
+                                    Recent Files
+                                </h6>
+
+                                <div class="file-row">
+                                    <div class="file-info">
+                                        <div class="file-icon pdf-icon">
+                                            <i class="bi bi-file-earmark-pdf"></i>
+                                        </div>
+                                        <span>Project_Report.pdf</span>
+                                    </div>
+                                    <span class="file-size">2.4 MB</span>
+                                </div>
+
+                                <div class="file-row">
+                                    <div class="file-info">
+                                        <div class="file-icon image-icon">
+                                            <i class="bi bi-file-earmark-image"></i>
+                                        </div>
+                                        <span>Design_Image.png</span>
+                                    </div>
+                                    <span class="file-size">1.8 MB</span>
+                                </div>
+
+                                <div class="file-row">
+                                    <div class="file-info">
+                                        <div class="file-icon zip-icon">
+                                            <i class="bi bi-file-earmark-zip"></i>
+                                        </div>
+                                        <span>Documents.zip</span>
+                                    </div>
+                                    <span class="file-size">5.2 MB</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+
+    <section class="features-section section-padding" id="features">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <div class="section-tag">Powerful Features</div>
+
+                <h2>
+                    Everything You Need,
+                    <span class="gradient-text">In One Place</span>
+                </h2>
+
+                <p>
+                    CloudNest gives you simple and useful tools to
+                    manage your files and keep your digital content organized.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-cloud-arrow-up"></i>
+                        </div>
+
+                        <h5>Easy File Uploads</h5>
+
+                        <p>
+                            Upload your important documents, images,
+                            and other files with a simple and convenient process.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-folder2-open"></i>
+                        </div>
+
+                        <h5>Smart Organization</h5>
+
+                        <p>
+                            Create folders, organize your files,
+                            and keep everything structured in one place.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-lightning-charge"></i>
+                        </div>
+
+                        <h5>Quick File Access</h5>
+
+                        <p>
+                            Find your recently uploaded files and
+                            access your documents whenever you need them.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-trash3"></i>
+                        </div>
+
+                        <h5>Trash & Recovery</h5>
+
+                        <p>
+                            Restore accidentally deleted files or
+                            permanently remove unwanted documents.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-pie-chart"></i>
+                        </div>
+
+                        <h5>Storage Overview</h5>
+
+                        <p>
+                            Monitor your storage usage and understand
+                            how your available space is being used.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-shield-lock"></i>
+                        </div>
+
+                        <h5>Account Security</h5>
+
+                        <p>
+                            Use your personal account to manage your
+                            files and update your account information.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+
+    <section class="section-padding" id="how-it-works">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <div class="section-tag">Simple Process</div>
+
+                <h2>
+                    Get Started in
+                    <span class="gradient-text">Three Steps</span>
+                </h2>
+
+                <p>
+                    Start organizing your digital files with
+                    a simple and straightforward experience.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="step-card">
+
+                        <div class="step-number">01</div>
+
+                        <h5>Create Your Account</h5>
+
+                        <p>
+                            Sign up for your CloudNest account
+                            to get started with your personal file space.
+                        </p>
+
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="step-card">
+
+                        <div class="step-number">02</div>
+
+                        <h5>Upload Your Files</h5>
+
+                        <p>
+                            Add your documents, images, and other
+                            supported files to your cloud space.
+                        </p>
+
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="step-card">
+
+                        <div class="step-number">03</div>
+
+                        <h5>Manage Everything</h5>
+
+                        <p>
+                            Create folders, organize documents,
+                            and manage your storage from one dashboard.
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+
+    <section class="about-section section-padding" id="about">
+
+        <div class="container">
+
+            <div class="about-box">
+
+                <div class="row align-items-center">
+
+                    <div class="col-lg-7">
+
+                        <div class="section-tag">About CloudNest</div>
+
+                        <h2>
+                            A Better Way to
+                            <span class="gradient-text">Manage Your Files</span>
+                        </h2>
+
+                        <p>
+                            CloudNest is a cloud file management application
+                            designed to make storing and organizing digital
+                            content easier. It brings essential file management
+                            features together in a clean and user-friendly
+                            interface.
+                        </p>
+
+                        <p>
+                            From uploading and organizing files to managing
+                            folders, reviewing storage usage, and recovering
+                            deleted documents, CloudNest helps simplify
+                            everyday file management.
+                        </p>
+
+                        <div class="about-point">
+                            <i class="bi bi-check-circle-fill"></i>
+                            Simple and user-friendly interface
+                        </div>
+
+                        <div class="about-point">
+                            <i class="bi bi-check-circle-fill"></i>
+                            Organized file and folder management
+                        </div>
+
+                        <div class="about-point">
+                            <i class="bi bi-check-circle-fill"></i>
+                            Convenient storage monitoring
+                        </div>
+
+                    </div>
+
+                    <div class="col-lg-5">
+
+                        <div class="about-visual">
+                            <i class="bi bi-cloud-check-fill"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+
+    <section class="cta-section">
+
+        <div class="container">
+
+            <div class="cta-box">
+
+                <h2>Your Digital Space Starts Here.</h2>
+
+                <p>
+                    Create your CloudNest account and start organizing
+                    your files today.
+                </p>
+
+                <a href="{{ url_for('auth.signup') }}" class="btn">
+                    Create Your Account
+                    <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-6">
+
+                    <a href="{{ url_for('home') }}" class="footer-brand">
+                        <i class="bi bi-cloud-fill"></i>
+                        Cloud<span>Nest</span>
+                    </a>
+
+                    <p class="footer-text">
+                        Your personal space to store, organize,
+                        and manage your digital files with ease.
+                    </p>
+
+                </div>
+
+                <div class="col-md-6 text-md-end mt-4 mt-md-0">
+
+                    <div class="footer-links">
+                        <a href="#home">Home</a>
+                        <a href="#features">Features</a>
+                        <a href="#about">About</a>
+                        <a href="{{ url_for('auth.login') }}">Login</a>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="copyright">
+                © 2026 CloudNest. All Rights Reserved.
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

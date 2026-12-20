@@ -1,0 +1,593 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | CloudNest</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <style>
+        .dashboard-link {
+            text-decoration: none;
+        }
+
+        .upload-btn {
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .upload-btn:hover {
+            color: white;
+        }
+
+        .stat-card h3 {
+            overflow-wrap: anywhere;
+        }
+
+        .storage-progress {
+            width: 100%;
+            height: 9px;
+            border-radius: 20px;
+            overflow: hidden;
+            accent-color: #7045c5;
+        }
+
+        .storage-progress::-webkit-progress-bar {
+            background: #eeeaf5;
+            border-radius: 20px;
+        }
+
+        .storage-progress::-webkit-progress-value {
+            background: #7045c5;
+            border-radius: 20px;
+        }
+
+        .storage-progress::-moz-progress-bar {
+            background: #7045c5;
+            border-radius: 20px;
+        }
+
+        .recent-file-icon {
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9px;
+            background: #f0eaff;
+            color: #7045c5;
+            font-size: 18px;
+            margin-right: 10px;
+        }
+
+        .recent-file-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 14px 0;
+            border-bottom: 1px solid #f0edf5;
+        }
+
+        .recent-file-row:last-child {
+            border-bottom: none;
+        }
+
+        .recent-file-name {
+            display: flex;
+            align-items: center;
+            min-width: 0;
+        }
+
+        .recent-file-name strong {
+            display: block;
+            overflow-wrap: anywhere;
+        }
+
+        .recent-file-meta {
+            font-size: 12px;
+            color: #9993a8;
+        }
+
+        .recent-file-action {
+            color: #7045c5;
+            font-size: 19px;
+            text-decoration: none;
+        }
+
+        .recent-file-action:hover {
+            color: #4e278e;
+        }
+
+        .dashboard-alert {
+            border-radius: 10px;
+        }
+
+        .empty-files a {
+            color: #7045c5;
+            font-weight: 600;
+        }
+
+        @media (max-width: 576px) {
+            .recent-file-row {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <i class="bi bi-cloud-fill"></i>
+            <span>CloudNest</span>
+        </div>
+
+        <div class="sidebar-menu">
+
+            <p class="menu-heading">WORKSPACE</p>
+
+            <a href="{{ url_for('dashboard.home') }}" class="menu-link active">
+                <i class="bi bi-grid"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="{{ url_for('files.my_files') }}" class="menu-link">
+                <i class="bi bi-folder2-open"></i>
+                <span>My Files</span>
+            </a>
+
+            <a href="{{ url_for('folders.my_folders') }}" class="menu-link">
+                <i class="bi bi-folder"></i>
+                <span>My Folders</span>
+            </a>
+
+            <a href="{{ url_for('recent.recent_files') }}" class="menu-link">
+                <i class="bi bi-clock-history"></i>
+                <span>Recent Files</span>
+            </a>
+
+            <a href="{{ url_for('trash.trash_home') }}" class="menu-link">
+                <i class="bi bi-trash3"></i>
+                <span>Trash</span>
+            </a>
+
+            <p class="menu-heading second-heading">PREFERENCES</p>
+
+            <a href="{{ url_for('storage.storage_home') }}" class="menu-link">
+                <i class="bi bi-cloud-arrow-up"></i>
+                <span>Storage</span>
+            </a>
+
+            <a href="{{ url_for('settings.settings_home') }}" class="menu-link">
+                <i class="bi bi-gear"></i>
+                <span>Settings</span>
+            </a>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="storage-mini-card">
+                <div class="storage-mini-icon">
+                    <i class="bi bi-cloud-check"></i>
+                </div>
+
+                <h6>Your Cloud Storage</h6>
+                <p>Manage your digital space in one place.</p>
+
+                <a href="{{ url_for('storage.storage_home') }}">
+                    View Storage
+                </a>
+            </div>
+
+            <a href="{{ url_for('auth.logout') }}" class="menu-link logout-link">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Logout</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+                <h5>Dashboard</h5>
+                <p>Welcome to your personal cloud workspace.</p>
+            </div>
+
+            <div class="topbar-user">
+
+                <div class="topbar-avatar">
+                    {{ user_name[0]|upper }}
+                </div>
+
+                <div class="topbar-user-info">
+                    <strong>{{ user_name }}</strong>
+                    <span>CloudNest User</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+
+        <section class="dashboard-content">
+
+            <!-- FLASH MESSAGES -->
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+
+                        <div class="alert alert-{{ category }} alert-dismissible fade show dashboard-alert" role="alert">
+
+                            {{ message }}
+
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="alert">
+                            </button>
+
+                        </div>
+
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+
+            <!-- WELCOME SECTION -->
+
+            <div class="welcome-section">
+
+                <div>
+                    <h2>Hello, {{ user_name }}! <span>👋</span></h2>
+
+                    <p>
+                        Here's what's happening with your cloud storage today.
+                    </p>
+                </div>
+
+                <a href="{{ url_for('files.my_files') }}" class="upload-btn">
+                    <i class="bi bi-cloud-arrow-up"></i>
+                    Upload Files
+                </a>
+
+            </div>
+
+
+            <!-- STATISTICS CARDS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <div class="stat-icon purple">
+                            <i class="bi bi-files"></i>
+                        </div>
+
+                        <span class="stat-label">Total Files</span>
+                    </div>
+
+                    <h3>{{ total_files }}</h3>
+                    <p>Your uploaded files</p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <div class="stat-icon blue">
+                            <i class="bi bi-folder2"></i>
+                        </div>
+
+                        <span class="stat-label">Total Folders</span>
+                    </div>
+
+                    <h3>{{ total_folders }}</h3>
+                    <p>Your created folders</p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <div class="stat-icon green">
+                            <i class="bi bi-cloud-check"></i>
+                        </div>
+
+                        <span class="stat-label">Storage Used</span>
+                    </div>
+
+                    <h3>{{ used_storage }}</h3>
+                    <p>Space currently occupied</p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <div class="stat-icon orange">
+                            <i class="bi bi-database"></i>
+                        </div>
+
+                        <span class="stat-label">Available Space</span>
+                    </div>
+
+                    <h3>{{ available_storage }}</h3>
+                    <p>Remaining storage space</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- MAIN DASHBOARD GRID -->
+
+            <div class="dashboard-grid">
+
+                <!-- STORAGE OVERVIEW -->
+
+                <div class="dashboard-card storage-card">
+
+                    <div class="card-heading">
+
+                        <div>
+                            <h5>Storage Overview</h5>
+                            <p>Track your cloud storage usage.</p>
+                        </div>
+
+                        <a href="{{ url_for('storage.storage_home') }}"
+                           aria-label="View storage">
+                            <i class="bi bi-three-dots"></i>
+                        </a>
+
+                    </div>
+
+                    <div class="storage-content">
+
+                        <div class="storage-chart">
+
+                            <div class="chart-inner">
+                                <strong>{{ storage_percentage }}%</strong>
+                                <span>Used</span>
+                            </div>
+
+                        </div>
+
+                        <div class="storage-details">
+
+                            <div class="storage-detail-row">
+
+                                <span>
+                                    <i class="storage-dot purple-dot"></i>
+                                    Used Space
+                                </span>
+
+                                <strong>{{ used_storage }}</strong>
+
+                            </div>
+
+
+                            <div class="storage-detail-row">
+
+                                <span>
+                                    <i class="storage-dot gray-dot"></i>
+                                    Available Space
+                                </span>
+
+                                <strong>{{ available_storage }}</strong>
+
+                            </div>
+
+
+                            <progress
+                                class="storage-progress"
+                                value="{{ used_bytes }}"
+                                max="{{ total_bytes }}">
+                            </progress>
+
+
+                            <p class="storage-note">
+                                {{ storage_percentage }}% of your
+                                {{ total_storage }} storage capacity is used.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- QUICK ACTIONS -->
+
+                <div class="dashboard-card quick-actions-card">
+
+                    <div class="card-heading">
+
+                        <div>
+                            <h5>Quick Actions</h5>
+                            <p>Manage your digital workspace.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="quick-actions">
+
+                        <a href="{{ url_for('files.my_files') }}"
+                           class="quick-action">
+
+                            <div class="action-icon purple">
+                                <i class="bi bi-cloud-arrow-up"></i>
+                            </div>
+
+                            <div>
+                                <strong>Upload Files</strong>
+                                <span>Add files to your cloud</span>
+                            </div>
+
+                            <i class="bi bi-chevron-right"></i>
+
+                        </a>
+
+
+                        <a href="{{ url_for('folders.my_folders') }}"
+                           class="quick-action">
+
+                            <div class="action-icon blue">
+                                <i class="bi bi-folder-plus"></i>
+                            </div>
+
+                            <div>
+                                <strong>Create Folder</strong>
+                                <span>Organize your documents</span>
+                            </div>
+
+                            <i class="bi bi-chevron-right"></i>
+
+                        </a>
+
+
+                        <a href="{{ url_for('files.my_files') }}"
+                           class="quick-action">
+
+                            <div class="action-icon green">
+                                <i class="bi bi-folder2-open"></i>
+                            </div>
+
+                            <div>
+                                <strong>Browse Files</strong>
+                                <span>Explore your cloud files</span>
+                            </div>
+
+                            <i class="bi bi-chevron-right"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RECENT FILES -->
+
+            <div class="dashboard-card recent-files-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <h5>Recent Files</h5>
+                        <p>Your recently uploaded documents.</p>
+                    </div>
+
+                    <a href="{{ url_for('recent.recent_files') }}">
+                        View All
+                    </a>
+
+                </div>
+
+
+                {% if recent_files %}
+
+                    <div class="recent-files-list">
+
+                        {% for file in recent_files %}
+
+                            <div class="recent-file-row">
+
+                                <div class="recent-file-name">
+
+                                    <div class="recent-file-icon">
+                                        <i class="bi bi-file-earmark"></i>
+                                    </div>
+
+                                    <div>
+                                        <strong>{{ file.original_name }}</strong>
+
+                                        <div class="recent-file-meta">
+                                            {{ file.get('file_size', 0)|filesizeformat }}
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <a href="{{ url_for('files.download_file', file_id=file._id) }}"
+                                   class="recent-file-action"
+                                   title="Download file">
+
+                                    <i class="bi bi-download"></i>
+
+                                </a>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="empty-files">
+
+                        <div class="empty-files-icon">
+                            <i class="bi bi-file-earmark"></i>
+                        </div>
+
+                        <h6>No Files Yet</h6>
+
+                        <p>
+                            Your uploaded files will appear here.
+                            Start by adding your first file.
+                        </p>
+
+                        <a href="{{ url_for('files.my_files') }}">
+                            Upload Your First File
+                        </a>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
