@@ -8,19 +8,33 @@
     <title>Storage | CloudNest</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
     <style>
+        :root {
+            --sidebar: #21104e;
+            --sidebar-hover: #59349c;
+            --primary: #7952c8;
+            --primary-light: #f0eaff;
+            --background: #f8f7fc;
+            --white: #ffffff;
+            --text: #25243a;
+            --muted: #9291a2;
+            --border: #f0eef5;
+        }
+
         * {
             box-sizing: border-box;
         }
 
         body {
             margin: 0;
-            background: #f7f7fb;
-            font-family: "Segoe UI", sans-serif;
-            color: #25213a;
+            background: var(--background);
+            color: var(--text);
+            font-family: Arial, Helvetica, sans-serif;
         }
+
+        /* SIDEBAR */
 
         .sidebar {
             width: 250px;
@@ -28,56 +42,66 @@
             position: fixed;
             top: 0;
             left: 0;
-            background: #21104f;
+            background: var(--sidebar);
             color: white;
-            padding: 28px 18px;
+            padding: 24px 15px;
             display: flex;
             flex-direction: column;
-            z-index: 100;
+            z-index: 1000;
+            transition: transform 0.3s ease;
         }
 
         .brand {
-            font-size: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 3px 12px 48px;
+            color: white;
+            font-size: 27px;
             font-weight: 700;
-            padding: 0 12px;
-            margin-bottom: 42px;
+            text-decoration: none;
         }
 
         .brand i {
-            color: #b99aff;
-            margin-right: 9px;
+            color: #bba1ff;
+            font-size: 29px;
         }
 
-        .nav-label {
+        .nav-heading {
             color: #a99bc9;
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 1.2px;
-            padding: 0 12px;
-            margin-bottom: 13px;
+            padding: 12px 17px;
+            text-transform: uppercase;
         }
 
-        .sidebar a {
-            text-decoration: none;
-            color: #d9d2eb;
-            padding: 13px 14px;
-            border-radius: 10px;
+        .sidebar .nav-link {
             display: flex;
             align-items: center;
-            gap: 13px;
-            margin-bottom: 7px;
+            gap: 14px;
+            color: #e1daef;
+            padding: 15px 17px;
+            margin: 4px 0;
+            border-radius: 12px;
             font-size: 14px;
-            transition: .2s;
+            text-decoration: none;
+            transition: 0.2s;
         }
 
-        .sidebar a:hover,
-        .sidebar a.active {
-            background: #58369c;
+        .sidebar .nav-link:hover {
+            background: rgba(255, 255, 255, 0.09);
             color: white;
         }
 
-        .sidebar a i {
-            font-size: 18px;
+        .sidebar .nav-link.active {
+            background: var(--sidebar-hover);
+            color: white;
+        }
+
+        .sidebar .nav-link i {
+            font-size: 19px;
+            width: 22px;
         }
 
         .sidebar-bottom {
@@ -88,19 +112,27 @@
 
         .main-content {
             margin-left: 250px;
-            padding: 30px 38px;
+            padding: 32px 38px;
+            min-height: 100vh;
         }
 
         .topbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 35px;
+            margin-bottom: 34px;
+            gap: 15px;
         }
 
         .page-title {
             font-size: 27px;
             font-weight: 700;
+            margin: 0 0 8px;
+        }
+
+        .page-subtitle {
+            color: var(--muted);
+            font-size: 14px;
             margin: 0;
         }
 
@@ -108,177 +140,235 @@
             display: flex;
             align-items: center;
             gap: 12px;
+            background: white;
+            padding: 9px 15px;
+            border-radius: 13px;
+            box-shadow: 0 3px 15px rgba(30, 20, 70, 0.04);
         }
 
-        .avatar {
-            width: 42px;
-            height: 42px;
-            background: #ede5ff;
-            color: #6139a5;
-            border-radius: 50%;
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-light);
+            color: var(--primary);
             display: flex;
-            align-items: center;
             justify-content: center;
+            align-items: center;
+            border-radius: 50%;
             font-weight: 700;
         }
 
-        .intro {
+        .user-name {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .user-label {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        /* PAGE INTRO */
+
+        .section-intro {
+            margin-bottom: 30px;
+        }
+
+        .section-intro h2 {
+            font-size: 25px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .section-intro p {
+            font-size: 14px;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        /* COMMON CARDS */
+
+        .storage-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 27px 30px;
+            box-shadow: 0 5px 22px rgba(30, 20, 70, 0.025);
+        }
+
+        /* STORAGE STATISTICS */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 19px;
+            padding: 28px 30px;
+            min-height: 180px;
+            box-shadow: 0 5px 20px rgba(30, 20, 70, 0.025);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 23px;
             margin-bottom: 25px;
         }
 
-        .intro h2 {
-            font-size: 22px;
+        .stat-value {
+            font-size: 29px;
             font-weight: 700;
-            margin-bottom: 7px;
+            margin-bottom: 8px;
+            overflow-wrap: anywhere;
         }
 
-        .intro p {
-            color: #858197;
+        .stat-label {
+            color: var(--muted);
             font-size: 14px;
-            margin: 0;
         }
 
-        /* STORAGE CARDS */
+        /* STORAGE USAGE */
 
-        .storage-card {
-            background: white;
-            border-radius: 15px;
-            padding: 25px;
-            box-shadow: 0 3px 18px rgba(30, 20, 70, .04);
-            height: 100%;
+        .usage-card {
+            margin-bottom: 28px;
         }
 
-        .card-icon {
-            width: 45px;
-            height: 45px;
+        .usage-header {
             display: flex;
-            justify-content: center;
+            justify-content: space-between;
             align-items: center;
-            border-radius: 12px;
-            background: #f0eaff;
-            color: #7046bd;
-            font-size: 21px;
-            margin-bottom: 18px;
+            gap: 15px;
+            margin-bottom: 32px;
         }
 
-        .storage-card h3 {
-            font-size: 25px;
+        .usage-title {
+            font-size: 18px;
             font-weight: 700;
-            margin-bottom: 5px;
+            margin-bottom: 8px;
         }
 
-        .storage-card p {
-            color: #8d879e;
+        .usage-description {
             font-size: 13px;
+            color: var(--muted);
             margin: 0;
         }
 
-        /* OVERVIEW */
-
-        .overview-card {
-            background: white;
-            border-radius: 15px;
-            padding: 27px;
-            box-shadow: 0 3px 18px rgba(30, 20, 70, .04);
-            margin-top: 25px;
-        }
-
-        .section-title {
-            font-size: 17px;
+        .usage-percentage {
+            font-size: 29px;
             font-weight: 700;
-            margin-bottom: 7px;
-        }
-
-        .muted-text {
-            color: #918ba0;
-            font-size: 13px;
+            white-space: nowrap;
         }
 
         .storage-progress {
+            height: 12px;
             width: 100%;
-            height: 14px;
-            border: none;
-            border-radius: 20px;
+            background: #eeecf3;
+            border-radius: 30px;
             overflow: hidden;
-            display: block;
-            margin: 25px 0 15px;
-            appearance: none;
-            -webkit-appearance: none;
-            background: #eeeaf5;
+            margin-bottom: 28px;
         }
 
-        .storage-progress::-webkit-progress-bar {
-            background: #eeeaf5;
-            border-radius: 20px;
+        .storage-progress-fill {
+            height: 100%;
+            width: 0;
+            min-width: 0;
+            background: linear-gradient(90deg, #6940b5, #9670dc);
+            border-radius: 30px;
+            transition: width 0.6s ease;
         }
 
-        .storage-progress::-webkit-progress-value {
-            background: linear-gradient(90deg, #7650c5, #a47ce8);
-            border-radius: 20px;
-        }
-
-        .storage-progress::-moz-progress-bar {
-            background: #7650c5;
-            border-radius: 20px;
-        }
-
-        .legend {
+        .usage-legend {
             display: flex;
             justify-content: space-between;
-            flex-wrap: wrap;
             gap: 15px;
-            margin-top: 22px;
+            color: var(--muted);
+            font-size: 13px;
         }
 
         .legend-item {
             display: flex;
             align-items: center;
-            gap: 9px;
-            font-size: 13px;
-            color: #777187;
+            gap: 10px;
         }
 
-        .dot {
+        .legend-dot {
             width: 10px;
             height: 10px;
             border-radius: 50%;
-            background: #7650c5;
+            background: var(--primary);
+            flex-shrink: 0;
         }
 
-        .dot.available {
-            background: #e3d9f6;
+        .legend-dot.available {
+            background: #ded6f1;
         }
 
-        /* CATEGORY BREAKDOWN */
+        /* CATEGORY SECTION */
 
         .category-card {
-            background: white;
-            border-radius: 15px;
-            padding: 24px;
-            margin-top: 25px;
-            box-shadow: 0 3px 18px rgba(30, 20, 70, .04);
+            margin-bottom: 28px;
+        }
+
+        .section-title {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 30px;
         }
 
         .category-row {
-            padding: 17px 0;
-            border-bottom: 1px solid #f0edf5;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 25px;
         }
 
         .category-row:last-child {
-            border-bottom: none;
+            margin-bottom: 0;
         }
 
         .category-icon {
-            width: 42px;
-            height: 42px;
+            width: 46px;
+            height: 46px;
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 10px;
-            background: #f0eaff;
-            color: #7046bd;
-            font-size: 19px;
+            border-radius: 13px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 20px;
             flex-shrink: 0;
+        }
+
+        .category-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .category-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
         }
 
         .category-name {
@@ -286,103 +376,201 @@
             font-weight: 600;
         }
 
-        .category-info {
-            color: #9690a5;
-            font-size: 12px;
-            margin-top: 3px;
-        }
-
         .category-size {
-            font-size: 13px;
-            font-weight: 600;
-            color: #4b4260;
+            color: var(--muted);
+            font-size: 12px;
         }
 
         .category-progress {
-            width: 100%;
-            height: 6px;
-            border: none;
-            border-radius: 10px;
+            height: 8px;
+            background: #efedf4;
+            border-radius: 20px;
             overflow: hidden;
+        }
+
+        .category-progress-fill {
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, #6940b5, #9670dc);
+            border-radius: 20px;
+            transition: width 0.6s ease;
+        }
+
+        .category-count {
+            font-size: 12px;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        /* STORAGE INFORMATION */
+
+        .information-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--border);
+            gap: 15px;
+            font-size: 14px;
+        }
+
+        .information-row:last-child {
+            border-bottom: none;
+        }
+
+        .information-label {
+            color: var(--muted);
+        }
+
+        .information-value {
+            font-weight: 700;
+        }
+
+        /* EMPTY STATE */
+
+        .empty-state {
+            text-align: center;
+            padding: 35px 10px;
+            color: var(--muted);
+        }
+
+        .empty-state i {
+            font-size: 38px;
+            color: #b8a5e7;
             display: block;
-            margin-top: 10px;
-            appearance: none;
-            -webkit-appearance: none;
-            background: #f0edf5;
+            margin-bottom: 12px;
         }
 
-        .category-progress::-webkit-progress-bar {
-            background: #f0edf5;
-            border-radius: 10px;
+        /* ALERTS */
+
+        .alert {
+            border: none;
+            border-radius: 12px;
+            margin-bottom: 22px;
         }
 
-        .category-progress::-webkit-progress-value {
-            background: #8a65cb;
-            border-radius: 10px;
+        /* MOBILE */
+
+        .mobile-menu {
+            display: none;
+            background: var(--sidebar);
+            color: white;
+            border: none;
+            padding: 9px 12px;
+            border-radius: 9px;
+            font-size: 20px;
         }
 
-        .category-progress::-moz-progress-bar {
-            background: #8a65cb;
-            border-radius: 10px;
+        @media (max-width: 1100px) {
+            .main-content {
+                padding: 28px 24px;
+            }
+
+            .stats-grid {
+                gap: 14px;
+            }
+
+            .stat-card {
+                padding: 23px;
+            }
         }
 
-        .flash-messages {
-            margin-bottom: 20px;
-        }
-
-        /* RESPONSIVE DESIGN */
-
-        @media (max-width: 900px) {
-
+        @media (max-width: 992px) {
             .sidebar {
-                width: 75px;
-                padding: 22px 10px;
+                transform: translateX(-100%);
             }
 
-            .brand {
-                font-size: 0;
-                text-align: center;
-                padding: 0;
-            }
-
-            .brand i {
-                font-size: 25px;
-                margin: 0;
-            }
-
-            .nav-label,
-            .sidebar a span {
-                display: none;
-            }
-
-            .sidebar a {
-                justify-content: center;
-                padding: 13px 5px;
+            .sidebar.show {
+                transform: translateX(0);
             }
 
             .main-content {
-                margin-left: 75px;
-                padding: 25px 18px;
+                margin-left: 0;
+            }
+
+            .mobile-menu {
+                display: inline-flex;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
 
-        @media (max-width: 600px) {
-
+        @media (max-width: 576px) {
             .main-content {
-                padding: 20px 12px;
+                padding: 20px 14px;
             }
 
-            .user-profile span {
+            .topbar {
+                margin-bottom: 25px;
+            }
+
+            .page-title {
+                font-size: 21px;
+            }
+
+            .page-subtitle {
+                font-size: 12px;
+            }
+
+            .user-profile {
+                padding: 7px;
+            }
+
+            .user-details {
                 display: none;
             }
 
-            .overview-card,
-            .category-card {
-                padding: 18px;
+            .section-intro h2 {
+                font-size: 21px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 13px;
+            }
+
+            .stat-card {
+                min-height: auto;
+                padding: 22px;
+            }
+
+            .stat-icon {
+                margin-bottom: 18px;
             }
 
             .storage-card {
-                padding: 20px;
+                padding: 22px 18px;
+                border-radius: 15px;
+            }
+
+            .usage-header {
+                align-items: flex-start;
+                flex-direction: column;
+                margin-bottom: 25px;
+            }
+
+            .usage-percentage {
+                font-size: 25px;
+            }
+
+            .usage-legend {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .category-row {
+                gap: 10px;
+            }
+
+            .category-icon {
+                width: 39px;
+                height: 39px;
+            }
+
+            .category-count {
+                font-size: 10px;
             }
         }
     </style>
@@ -392,54 +580,59 @@
 
     <!-- SIDEBAR -->
 
-    <aside class="sidebar">
+    <aside class="sidebar" id="sidebar">
 
-        <div class="brand">
-            <i class="bi bi-cloud-check-fill"></i> CloudNest
-        </div>
+        <a href="{{ url_for('dashboard.home') }}" class="brand">
+            <i class="bi bi-cloud-check-fill"></i>
+            CloudNest
+        </a>
 
-        <div class="nav-label">MAIN MENU</div>
+        <div class="nav-heading">Main Menu</div>
 
-        <a href="{{ url_for('dashboard.home') }}">
+        <a href="{{ url_for('dashboard.home') }}" class="nav-link">
             <i class="bi bi-grid"></i>
-            <span>Dashboard</span>
+            Dashboard
         </a>
 
-        <a href="{{ url_for('files.my_files') }}">
-            <i class="bi bi-folder2-open"></i>
-            <span>My Files</span>
+        <a href="{{ url_for('files.my_files') }}" class="nav-link">
+            <i class="bi bi-folder2"></i>
+            My Files
         </a>
 
-        <a href="{{ url_for('folders.my_folders') }}">
+        <a href="{{ url_for('folders.my_folders') }}" class="nav-link">
             <i class="bi bi-folder"></i>
-            <span>My Folders</span>
+            My Folders
         </a>
 
-        <a href="{{ url_for('recent.recent_files') }}">
+        <a href="{{ url_for('recent.recent_files') }}" class="nav-link">
             <i class="bi bi-clock-history"></i>
-            <span>Recent Files</span>
+            Recent Files
         </a>
 
-        <a href="{{ url_for('trash.trash_home') }}">
-            <i class="bi bi-trash"></i>
-            <span>Trash</span>
+        <div class="nav-heading">Management</div>
+
+        <a href="{{ url_for('trash.trash_home') }}" class="nav-link">
+            <i class="bi bi-trash3"></i>
+            Trash
         </a>
 
-        <a href="{{ url_for('storage.storage_home') }}" class="active">
+        <a href="{{ url_for('storage.storage_home') }}" class="nav-link active">
             <i class="bi bi-pie-chart"></i>
-            <span>Storage</span>
-        </a>
-
-        <a href="{{ url_for('settings.settings_home') }}">
-            <i class="bi bi-gear"></i>
-            <span>Settings</span>
+            Storage
         </a>
 
         <div class="sidebar-bottom">
-            <a href="{{ url_for('auth.logout') }}">
-                <i class="bi bi-box-arrow-left"></i>
-                <span>Logout</span>
+
+            <a href="{{ url_for('settings.settings_home') }}" class="nav-link">
+                <i class="bi bi-gear"></i>
+                Settings
             </a>
+
+            <a href="{{ url_for('auth.logout') }}" class="nav-link">
+                <i class="bi bi-box-arrow-left"></i>
+                Logout
+            </a>
+
         </div>
 
     </aside>
@@ -449,19 +642,40 @@
 
     <main class="main-content">
 
+        <!-- TOPBAR -->
+
         <div class="topbar">
 
-            <h1 class="page-title">Storage</h1>
+            <div class="d-flex align-items-center gap-3">
+
+                <button class="mobile-menu"
+                        id="menuButton"
+                        type="button"
+                        aria-label="Toggle navigation">
+
+                    <i class="bi bi-list"></i>
+
+                </button>
+
+                <div>
+                    <h1 class="page-title">Storage</h1>
+                    <p class="page-subtitle">
+                        Manage your CloudNest storage space.
+                    </p>
+                </div>
+
+            </div>
 
             <div class="user-profile">
 
-                <div class="avatar">
-                    {{ user_name[0]|upper }}
+                <div class="user-avatar">
+                    {{ user_name[:1]|upper }}
                 </div>
 
-                <span class="fw-semibold">
-                    {{ user_name }}
-                </span>
+                <div class="user-details">
+                    <div class="user-name">{{ user_name }}</div>
+                    <div class="user-label">CloudNest User</div>
+                </div>
 
             </div>
 
@@ -470,13 +684,14 @@
 
         <!-- FLASH MESSAGES -->
 
-        <div class="flash-messages">
+        {% with messages = get_flashed_messages(with_categories=true) %}
 
-            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
 
                 {% for category, message in messages %}
 
-                    <div class="alert alert-{{ category }} alert-dismissible fade show">
+                    <div class="alert alert-{{ category }} alert-dismissible fade show"
+                         role="alert">
 
                         {{ message }}
 
@@ -489,14 +704,14 @@
 
                 {% endfor %}
 
-            {% endwith %}
+            {% endif %}
 
-        </div>
+        {% endwith %}
 
 
-        <!-- INTRO -->
+        <!-- PAGE INTRO -->
 
-        <div class="intro">
+        <div class="section-intro">
 
             <h2>Storage Overview</h2>
 
@@ -507,100 +722,132 @@
         </div>
 
 
-        <!-- STORAGE SUMMARY CARDS -->
+        <!-- STORAGE STATISTICS -->
 
-        <div class="row g-4">
+        <section class="stats-grid">
 
-            <div class="col-md-4">
+            <div class="stat-card">
 
-                <div class="storage-card">
+                <div class="stat-icon">
+                    <i class="bi bi-cloud"></i>
+                </div>
 
-                    <div class="card-icon">
-                        <i class="bi bi-cloud"></i>
-                    </div>
+                <div class="stat-value">
+                    {{ total_storage }}
+                </div>
 
-                    <h3>{{ total_storage }}</h3>
-
-                    <p>Total Storage Capacity</p>
-
+                <div class="stat-label">
+                    Total Storage Capacity
                 </div>
 
             </div>
 
 
-            <div class="col-md-4">
+            <div class="stat-card">
 
-                <div class="storage-card">
+                <div class="stat-icon">
+                    <i class="bi bi-database"></i>
+                </div>
 
-                    <div class="card-icon">
-                        <i class="bi bi-database"></i>
-                    </div>
+                <div class="stat-value">
+                    {{ used_storage }}
+                </div>
 
-                    <h3>{{ used_storage }}</h3>
-
-                    <p>Storage Used</p>
-
+                <div class="stat-label">
+                    Storage Used
                 </div>
 
             </div>
 
 
-            <div class="col-md-4">
+            <div class="stat-card">
 
-                <div class="storage-card">
+                <div class="stat-icon">
+                    <i class="bi bi-hdd"></i>
+                </div>
 
-                    <div class="card-icon">
-                        <i class="bi bi-hdd"></i>
-                    </div>
+                <div class="stat-value">
+                    {{ available_storage }}
+                </div>
 
-                    <h3>{{ available_storage }}</h3>
-
-                    <p>Available Storage</p>
-
+                <div class="stat-label">
+                    Available Storage
                 </div>
 
             </div>
 
-        </div>
+        </section>
 
 
-        <!-- STORAGE OVERVIEW -->
+        <!-- STORAGE USAGE -->
 
-        <div class="overview-card">
+        {% set precise_percentage =
+            ((used_bytes / total_bytes * 100) if total_bytes else 0) %}
 
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        {% set precise_percentage =
+            [precise_percentage, 100]|min %}
+
+        <section class="storage-card usage-card">
+
+            <div class="usage-header">
 
                 <div>
 
-                    <h3 class="section-title">
+                    <h3 class="usage-title">
                         Storage Usage
                     </h3>
 
-                    <p class="muted-text mb-0">
+                    <p class="usage-description">
                         {{ total_files }} files stored in your account
                     </p>
 
                 </div>
 
-                <h4 class="fw-bold mb-0">
-                    {{ storage_percentage }}%
-                </h4>
+                <div class="usage-percentage">
+
+                    {% if used_bytes > 0 %}
+
+                        {% if precise_percentage >= 0.01 %}
+
+                            {{ "%.2f"|format(precise_percentage) }}%
+
+                        {% else %}
+
+                            {{ ("%.8f"|format(precise_percentage))
+                                .rstrip("0").rstrip(".") }}%
+
+                        {% endif %}
+
+                    {% else %}
+
+                        0%
+
+                    {% endif %}
+
+                </div>
 
             </div>
 
 
-            <progress
-                class="storage-progress"
-                value="{{ used_bytes }}"
-                max="{{ total_bytes }}">
-            </progress>
+            <div class="storage-progress"
+                 role="progressbar"
+                 aria-label="Storage usage"
+                 aria-valuemin="0"
+                 aria-valuemax="100"
+                 aria-valuenow="{{ precise_percentage }}">
+
+                <div class="storage-progress-fill"
+                     data-width="{{ [precise_percentage, 0.5]|max if used_bytes > 0 else 0 }}">
+                </div>
+
+            </div>
 
 
-            <div class="legend">
+            <div class="usage-legend">
 
                 <div class="legend-item">
 
-                    <span class="dot"></span>
+                    <span class="legend-dot"></span>
 
                     <span>
                         Used: {{ used_storage }}
@@ -608,10 +855,9 @@
 
                 </div>
 
-
                 <div class="legend-item">
 
-                    <span class="dot available"></span>
+                    <span class="legend-dot available"></span>
 
                     <span>
                         Available: {{ available_storage }}
@@ -621,37 +867,37 @@
 
             </div>
 
-        </div>
+        </section>
 
 
-        <!-- CATEGORY BREAKDOWN -->
+        <!-- STORAGE BY CATEGORY -->
 
-        <div class="category-card">
+        <section class="storage-card category-card">
 
             <h3 class="section-title">
                 Storage by File Type
             </h3>
 
-            <p class="muted-text mb-3">
+            <p class="section-description">
                 See how your storage is distributed across different file categories.
             </p>
 
 
             {% set category_icons = {
-                'Images': 'bi-images',
-                'Documents': 'bi-file-earmark-text',
-                'Spreadsheets': 'bi-file-earmark-excel',
-                'Presentations': 'bi-file-earmark-ppt',
-                'Archives': 'bi-file-earmark-zip',
-                'Others': 'bi-file-earmark'
+                "Images": "bi-images",
+                "Documents": "bi-file-earmark-text",
+                "Spreadsheets": "bi-file-earmark-spreadsheet",
+                "Presentations": "bi-file-earmark-slides",
+                "Archives": "bi-file-earmark-zip",
+                "Others": "bi-files"
             } %}
 
 
-            {% for category in category_data %}
+            {% if category_data %}
 
-                <div class="category-row">
+                {% for category in category_data %}
 
-                    <div class="d-flex align-items-center gap-3">
+                    <div class="category-row">
 
                         <div class="category-icon">
 
@@ -660,50 +906,196 @@
                         </div>
 
 
-                        <div class="flex-grow-1">
+                        <div class="category-info">
 
-                            <div class="d-flex justify-content-between align-items-center gap-2">
+                            <div class="category-top">
 
-                                <div>
+                                <span class="category-name">
+                                    {{ category.name }}
+                                </span>
 
-                                    <div class="category-name">
-                                        {{ category.name }}
-                                    </div>
+                                <span class="category-size">
 
-                                    <div class="category-info">
-                                        {{ category.count }} files
-                                    </div>
+                                    {% if category.size >= 1024 ** 3 %}
 
-                                </div>
+                                        {{ "%.2f"|format(category.size / (1024 ** 3)) }} GB
 
+                                    {% elif category.size >= 1024 ** 2 %}
 
-                                <div class="category-size">
-                                    {{ "%.2f"|format(category.size / (1024 * 1024)) }} MB
-                                </div>
+                                        {{ "%.2f"|format(category.size / (1024 ** 2)) }} MB
+
+                                    {% elif category.size >= 1024 %}
+
+                                        {{ "%.2f"|format(category.size / 1024) }} KB
+
+                                    {% else %}
+
+                                        {{ category.size }} Bytes
+
+                                    {% endif %}
+
+                                </span>
 
                             </div>
 
 
-                            <progress
-                                class="category-progress"
-                                value="{{ category.percentage }}"
-                                max="100">
-                            </progress>
+                            <div class="category-progress">
 
+                                <div class="category-progress-fill"
+                                     data-width="{{ [category.percentage, 1]|max if category.size > 0 else 0 }}">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="category-count">
+                            {{ category.count }} files
                         </div>
 
                     </div>
 
+                {% endfor %}
+
+            {% else %}
+
+                <div class="empty-state">
+
+                    <i class="bi bi-folder2-open"></i>
+
+                    No storage categories available.
+
                 </div>
 
-            {% endfor %}
+            {% endif %}
 
-        </div>
+        </section>
+
+
+        <!-- STORAGE INFORMATION -->
+
+        <section class="storage-card">
+
+            <h3 class="section-title">
+                Storage Information
+            </h3>
+
+            <p class="section-description">
+                A summary of your CloudNest account storage.
+            </p>
+
+
+            <div class="information-row">
+
+                <span class="information-label">
+                    Total uploaded files
+                </span>
+
+                <span class="information-value">
+                    {{ total_files }}
+                </span>
+
+            </div>
+
+
+            <div class="information-row">
+
+                <span class="information-label">
+                    Total storage capacity
+                </span>
+
+                <span class="information-value">
+                    {{ total_storage }}
+                </span>
+
+            </div>
+
+
+            <div class="information-row">
+
+                <span class="information-label">
+                    Available storage
+                </span>
+
+                <span class="information-value">
+                    {{ available_storage }}
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="text-center text-secondary small mt-4 mb-2">
+
+            © 2026 CloudNest. All rights reserved.
+
+        </footer>
 
     </main>
 
 
+    <!-- SCRIPTS -->
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+        // Apply dynamic progress bar widths.
+
+        document.querySelectorAll("[data-width]").forEach(function (bar) {
+
+            const width = Number(bar.dataset.width);
+
+            if (Number.isFinite(width)) {
+
+                bar.style.width =
+                    Math.max(0, Math.min(width, 100)) + "%";
+
+            }
+
+        });
+
+
+        // Mobile sidebar toggle.
+
+        const menuButton = document.getElementById("menuButton");
+
+        const sidebar = document.getElementById("sidebar");
+
+        if (menuButton && sidebar) {
+
+            menuButton.addEventListener("click", function () {
+
+                sidebar.classList.toggle("show");
+
+            });
+
+        }
+
+
+        // Close sidebar when clicking outside on mobile.
+
+        document.addEventListener("click", function (event) {
+
+            if (
+                window.innerWidth <= 992 &&
+                sidebar &&
+                menuButton &&
+                !sidebar.contains(event.target) &&
+                !menuButton.contains(event.target)
+            ) {
+
+                sidebar.classList.remove("show");
+
+            }
+
+        });
+
+    </script>
 
 </body>
 </html>
