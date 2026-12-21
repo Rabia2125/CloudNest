@@ -82,10 +82,17 @@ def storage_home():
         0
     )
 
-    # Calculate storage percentage
+    # Calculate accurate storage percentage
     storage_percentage = min(
         (used_storage / total_storage) * 100,
         100
+    )
+
+    # Preserve decimal precision
+    precise_storage_percentage = (
+        f"{storage_percentage:.10f}".rstrip("0").rstrip(".")
+        if used_storage > 0
+        else "0"
     )
 
     # ==========================================
@@ -131,14 +138,17 @@ def storage_home():
             for file in category_files
         )
 
+        category_percentage = (
+            (category_size / used_storage) * 100
+            if used_storage > 0
+            else 0
+        )
+
         category_data.append({
             "name": category_name,
             "count": len(category_files),
             "size": category_size,
-            "percentage": (
-                (category_size / used_storage) * 100
-                if used_storage > 0 else 0
-            )
+            "percentage": category_percentage
         })
 
     # ==========================================
@@ -153,7 +163,7 @@ def storage_home():
         available_storage=format_storage(available_storage),
         used_bytes=used_storage,
         total_bytes=total_storage,
-        storage_percentage=round(storage_percentage, 2),
+        storage_percentage=precise_storage_percentage,
         total_files=len(files),
         category_data=category_data
     )
