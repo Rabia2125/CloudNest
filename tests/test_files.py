@@ -1,12 +1,30 @@
 
-import os
 from io import BytesIO
-from uuid import uuid4
 
 import pytest
 from bson import ObjectId
 
 from blueprints import files
+
+
+# ==========================================
+# FAKE DATABASE CURSOR
+# ==========================================
+
+class FakeCursor:
+
+    def __init__(self, documents):
+        self.documents = documents
+
+    def sort(self, field, direction):
+        self.documents.sort(
+            key=lambda item: item.get(field),
+            reverse=(direction == -1)
+        )
+        return self
+
+    def __iter__(self):
+        return iter(self.documents)
 
 
 # ==========================================
@@ -45,14 +63,20 @@ class FakeCollection:
     def insert_one(self, document):
 
         saved_document = document.copy()
-        saved_document["_id"] = ObjectId()
+
+        # Preserve an existing GridFS ObjectId.
+        if "_id" not in saved_document:
+            saved_document["_id"] = ObjectId()
 
         self.documents.append(saved_document)
 
         class Result:
-            inserted_id = saved_document["_id"]
+            pass
 
-        return Result()
+        result = Result()
+        result.inserted_id = saved_document["_id"]
+
+        return result
 
     def update_one(self, query, update):
 
@@ -71,28 +95,51 @@ class FakeCollection:
 
 
 # ==========================================
-# FAKE DATABASE CURSOR
+# FAKE GRIDFS BUCKET
 # ==========================================
 
-class FakeCursor:
+class FakeGridFSBucket:
 
-    def __init__(self, documents):
-        self.documents = documents
+    def __init__(self):
+        self.stored_files = {}
+        self.files_collection = None
 
-    def sort(self, field, direction):
+    def upload_from_stream(self, filename, source, metadata=None):
 
-        self.documents.sort(
-            key=lambda item: (
-                item.get(field) is not None,
-                item.get(field)
-            ),
-            reverse=(direction == -1)
+        file_id = ObjectId()
+        content = source.read()
+
+        self.stored_files[file_id] = {
+            "filename": filename,
+            "content": content,
+            "metadata": metadata or {}
+        }
+
+        if self.files_collection is not None:
+            self.files_collection.insert_one({
+                "_id": file_id,
+                "filename": filename,
+                "length": len(content),
+                "metadata": metadata or {}
+            })
+
+        return file_id
+
+    def open_download_stream(self, file_id):
+
+        if file_id not in self.stored_files:
+            raise FileNotFoundError("GridFS file not found.")
+
+        return BytesIO(
+            self.stored_files[file_id]["content"]
         )
 
-        return self
+    def delete(self, file_id):
 
-    def __iter__(self):
-        return iter(self.documents)
+        if file_id not in self.stored_files:
+            raise FileNotFoundError("GridFS file not found.")
+
+        del self.stored_files[file_id]
 
 
 # ==========================================
@@ -102,8 +149,17 @@ class FakeCursor:
 class FakeDatabase:
 
     def __init__(self, file_documents=None):
+
         self.files = FakeCollection(file_documents)
         self.folders = FakeCollection()
+        self.gridfs_files = FakeCollection()
+
+    def __getitem__(self, collection_name):
+
+        if collection_name == "cloudnest_files.files":
+            return self.gridfs_files
+
+        raise KeyError(collection_name)
 
 
 # ==========================================
@@ -123,7 +179,14 @@ def logged_in_client(client):
 
 @pytest.fixture
 def fake_database():
+
     return FakeDatabase()
+
+
+@pytest.fixture
+def fake_gridfs():
+
+    return FakeGridFSBucket()
 
 
 # ==========================================
@@ -139,14 +202,17 @@ def test_files_requires_login(client):
 
 
 # ==========================================
-# TEST 2: SUCCESSFUL FILE UPLOAD
+# TEST 2: SUCCESSFUL GRIDFS UPLOAD
 # ==========================================
 
 def test_file_upload_success(
     logged_in_client,
     monkeypatch,
-    fake_database
+    fake_database,
+    fake_gridfs
 ):
+
+    fake_gridfs.files_collection = fake_database.gridfs_files
 
     monkeypatch.setattr(
         files,
@@ -154,11 +220,19 @@ def test_file_upload_success(
         lambda: fake_database
     )
 
+    monkeypatch.setattr(
+        files,
+        "get_gridfs_bucket",
+        lambda database: fake_gridfs
+    )
+
+    content = b"CloudNest test file content"
+
     response = logged_in_client.post(
         "/files/upload",
         data={
             "file": (
-                BytesIO(b"CloudNest test file content"),
+                BytesIO(content),
                 "test_document.pdf"
             )
         },
@@ -174,9 +248,26 @@ def test_file_upload_success(
 
     assert uploaded_document["original_name"] == "test_document.pdf"
     assert uploaded_document["extension"] == "pdf"
-    assert uploaded_document["file_size"] > 0
+    assert uploaded_document["file_size"] == len(content)
     assert uploaded_document["is_deleted"] is False
-    assert os.path.isfile(uploaded_document["file_path"])
+
+    assert "gridfs_id" in uploaded_document
+
+    gridfs_id = uploaded_document["gridfs_id"]
+
+    assert gridfs_id in fake_gridfs.stored_files
+
+    assert (
+        fake_gridfs.stored_files[gridfs_id]["content"]
+        == content
+    )
+
+    gridfs_metadata = fake_database.gridfs_files.find_one({
+        "_id": gridfs_id
+    })
+
+    assert gridfs_metadata is not None
+    assert gridfs_metadata["length"] == len(content)
 
 
 # ==========================================
@@ -213,26 +304,36 @@ def test_file_upload_invalid_extension(
 
 
 # ==========================================
-# TEST 4: SUCCESSFUL FILE DOWNLOAD
+# TEST 4: SUCCESSFUL GRIDFS DOWNLOAD
 # ==========================================
 
 def test_file_download_success(
     logged_in_client,
     monkeypatch,
-    tmp_path
+    fake_gridfs
 ):
 
-    file_path = tmp_path / "test_document.pdf"
-    file_path.write_bytes(b"CloudNest download test")
-
     file_id = ObjectId()
+    gridfs_id = ObjectId()
+
+    expected_content = b"CloudNest download test"
+
+    fake_gridfs.stored_files[gridfs_id] = {
+        "filename": "test_document.pdf",
+        "content": expected_content,
+        "metadata": {
+            "user_id": "user123"
+        }
+    }
 
     fake_database = FakeDatabase([
         {
             "_id": file_id,
             "user_id": "user123",
             "original_name": "test_document.pdf",
-            "file_path": str(file_path),
+            "gridfs_id": gridfs_id,
+            "file_size": len(expected_content),
+            "content_type": "application/pdf",
             "is_deleted": False
         }
     ])
@@ -243,13 +344,23 @@ def test_file_download_success(
         lambda: fake_database
     )
 
+    monkeypatch.setattr(
+        files,
+        "get_gridfs_bucket",
+        lambda database: fake_gridfs
+    )
+
     response = logged_in_client.get(
         f"/files/download/{file_id}"
     )
 
     assert response.status_code == 200
-    assert response.data == b"CloudNest download test"
-    assert "test_document.pdf" in response.headers["Content-Disposition"]
+    assert response.data == expected_content
+
+    assert (
+        "test_document.pdf"
+        in response.headers["Content-Disposition"]
+    )
 
 
 # ==========================================

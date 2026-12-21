@@ -3,6 +3,8 @@ from datetime import datetime, timezone
 
 from bson import ObjectId
 from bson.errors import InvalidId
+from gridfs import GridFSBucket
+from gridfs.errors import NoFile
 
 from flask import (
     Blueprint,
@@ -10,7 +12,8 @@ from flask import (
     redirect,
     url_for,
     session,
-    flash
+    flash,
+    current_app
 )
 
 from database import get_database
@@ -25,6 +28,17 @@ trash_bp = Blueprint(
     __name__,
     url_prefix="/trash"
 )
+
+
+# ==========================================
+# GRIDFS STORAGE
+# ==========================================
+
+def get_gridfs_bucket(database):
+    return GridFSBucket(
+        database,
+        bucket_name="cloudnest_files"
+    )
 
 
 # ==========================================
@@ -130,36 +144,57 @@ def permanent_delete(file_id):
         flash("Database connection is unavailable.", "danger")
         return redirect(url_for("dashboard.home"))
 
-    file = database.files.find_one({
+    file_document = database.files.find_one({
         "_id": object_id,
         "user_id": session.get("user_id"),
         "is_deleted": True
     })
 
-    if file is None:
+    if file_document is None:
         flash("File not found in Trash.", "warning")
         return redirect(url_for("trash.trash_home"))
 
-    # Delete the physical file
-    import os
+    try:
 
-    file_path = file.get("file_path")
+        gridfs_id = file_document.get("gridfs_id")
 
-    if file_path and os.path.isfile(file_path):
-        try:
-            os.remove(file_path)
-        except OSError:
-            flash("Could not remove the stored file.", "danger")
-            return redirect(url_for("trash.trash_home"))
+        # Delete actual file content from GridFS.
+        if gridfs_id is not None:
 
-    # Delete file metadata from MongoDB
-    database.files.delete_one({
-        "_id": object_id,
-        "user_id": session.get("user_id"),
-        "is_deleted": True
-    })
+            gridfs_bucket = get_gridfs_bucket(database)
 
-    flash("File permanently deleted!", "success")
+            gridfs_bucket.delete(gridfs_id)
+
+        # Remove file metadata from MongoDB.
+        database.files.delete_one({
+            "_id": object_id,
+            "user_id": session.get("user_id"),
+            "is_deleted": True
+        })
+
+        flash("File permanently deleted!", "success")
+
+    except NoFile:
+
+        current_app.logger.exception(
+            "GridFS file was not found during permanent deletion."
+        )
+
+        flash(
+            "Stored file was not found. Metadata was preserved.",
+            "danger"
+        )
+
+    except Exception:
+
+        current_app.logger.exception(
+            "Permanent file deletion failed."
+        )
+
+        flash(
+            "Could not permanently delete the file.",
+            "danger"
+        )
 
     return redirect(url_for("trash.trash_home"))
 
@@ -190,22 +225,64 @@ def empty_trash():
         })
     )
 
-    import os
+    gridfs_bucket = get_gridfs_bucket(database)
 
-    for file in deleted_files:
-        file_path = file.get("file_path")
+    deleted_count = 0
+    failed_count = 0
 
-        if file_path and os.path.isfile(file_path):
-            try:
-                os.remove(file_path)
-            except OSError:
-                continue
+    for file_document in deleted_files:
 
-    database.files.delete_many({
-        "user_id": user_id,
-        "is_deleted": True
-    })
+        try:
 
-    flash("Trash emptied successfully!", "success")
+            gridfs_id = file_document.get("gridfs_id")
+
+            # Delete actual content from GridFS.
+            if gridfs_id is not None:
+                gridfs_bucket.delete(gridfs_id)
+
+            # Delete metadata after GridFS deletion.
+            result = database.files.delete_one({
+                "_id": file_document["_id"],
+                "user_id": user_id,
+                "is_deleted": True
+            })
+
+            if result.deleted_count:
+                deleted_count += 1
+
+        except NoFile:
+
+            current_app.logger.warning(
+                "GridFS data missing for file %s",
+                file_document.get("_id")
+            )
+
+            # Remove orphaned metadata if GridFS data is already absent.
+            result = database.files.delete_one({
+                "_id": file_document["_id"],
+                "user_id": user_id,
+                "is_deleted": True
+            })
+
+            if result.deleted_count:
+                deleted_count += 1
+
+        except Exception:
+
+            current_app.logger.exception(
+                "Failed to delete file %s from Trash.",
+                file_document.get("_id")
+            )
+
+            failed_count += 1
+
+    if failed_count:
+        flash(
+            f"{deleted_count} files deleted. "
+            f"{failed_count} files could not be deleted.",
+            "warning"
+        )
+    else:
+        flash("Trash emptied successfully!", "success")
 
     return redirect(url_for("trash.trash_home"))

@@ -36,7 +36,8 @@ def connect_database():
         # Verify MongoDB connection.
         client.admin.command("ping")
 
-        database = client[os.getenv("DATABASE_NAME", "cloudnest_db")]
+        # Select CloudNest database.
+        database = client[DATABASE_NAME]
 
         # Ensure users collection exists.
         if "users" not in database.list_collection_names():

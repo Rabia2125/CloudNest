@@ -1,7 +1,7 @@
 
 import os
 
-from flask import Flask, redirect, url_for, render_template
+from flask import Flask, render_template
 
 from config import Config
 from database import connect_database, get_database, close_database
@@ -26,7 +26,6 @@ from blueprints.settings import settings_bp
 # ==================================
 
 app = Flask(__name__)
-
 app.config.from_object(Config)
 
 
@@ -50,13 +49,6 @@ app.register_blueprint(recent_bp)
 app.register_blueprint(trash_bp)
 app.register_blueprint(storage_bp)
 app.register_blueprint(settings_bp)
-
-
-# ==================================
-# CREATE UPLOAD DIRECTORY
-# ==================================
-
-os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
 
 
 # ==================================
@@ -96,6 +88,9 @@ def database_test():
 # ==================================
 
 if __name__ == "__main__":
+
+    # Create upload directory only during local development.
+    os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
 
     database = connect_database()
 

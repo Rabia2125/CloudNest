@@ -1,7 +1,6 @@
 
-import os
+from io import BytesIO
 from datetime import datetime, timezone
-from uuid import uuid4
 
 from flask import (
     Blueprint,
@@ -18,6 +17,8 @@ from flask import (
 from werkzeug.utils import secure_filename
 from bson import ObjectId
 from bson.errors import InvalidId
+from gridfs import GridFSBucket
+from gridfs.errors import NoFile
 
 from database import get_database
 
@@ -31,6 +32,17 @@ files_bp = Blueprint(
     __name__,
     url_prefix="/files"
 )
+
+
+# ==========================================
+# GRIDFS STORAGE
+# ==========================================
+
+def get_gridfs_bucket(database):
+    return GridFSBucket(
+        database,
+        bucket_name="cloudnest_files"
+    )
 
 
 # ==========================================
@@ -88,7 +100,7 @@ def my_files():
 
 
 # ==========================================
-# UPLOAD FILE
+# UPLOAD FILE TO MONGODB GRIDFS
 # ==========================================
 
 @files_bp.route("/upload", methods=["POST"])
@@ -126,10 +138,7 @@ def upload_file():
 
     user_id = session["user_id"]
 
-    # ==================================
-    # VALIDATE SELECTED FOLDER
-    # ==================================
-
+    # Validate selected folder.
     folder_id = request.form.get("folder_id", "").strip()
 
     if folder_id:
@@ -151,60 +160,73 @@ def upload_file():
     else:
         folder_id = None
 
-    # ==================================
-    # CREATE USER UPLOAD DIRECTORY
-    # ==================================
-
-    user_folder = os.path.join(
-        current_app.config["UPLOAD_FOLDER"],
-        secure_filename(user_id)
-    )
-
-    os.makedirs(user_folder, exist_ok=True)
-
     extension = original_name.rsplit(".", 1)[1].lower()
 
-    stored_name = f"{uuid4().hex}.{extension}"
-
-    file_path = os.path.join(
-        user_folder,
-        stored_name
-    )
+    gridfs_bucket = get_gridfs_bucket(database)
+    gridfs_id = None
 
     try:
 
-        uploaded_file.save(file_path)
+        # Store actual file content in MongoDB GridFS.
+        gridfs_id = gridfs_bucket.upload_from_stream(
+            original_name,
+            uploaded_file.stream,
+            metadata={
+                "user_id": user_id,
+                "original_name": original_name,
+                "extension": extension
+            }
+        )
 
-        file_size = os.path.getsize(file_path)
+        # Get actual stored file size.
+        gridfs_document = database["cloudnest_files.files"].find_one({
+            "_id": gridfs_id
+        })
 
+        if gridfs_document is None:
+            raise RuntimeError("Uploaded file could not be verified.")
+
+        file_size = gridfs_document["length"]
+
+        # Store file information in the existing files collection.
         file_document = {
             "user_id": user_id,
             "original_name": original_name,
-            "stored_name": stored_name,
-            "file_path": file_path,
+            "stored_name": original_name,
+            "gridfs_id": gridfs_id,
             "file_size": file_size,
             "extension": extension,
             "folder_id": folder_id,
             "uploaded_at": datetime.now(timezone.utc),
-            "is_deleted": False
+            "is_deleted": False,
+            "content_type": uploaded_file.mimetype
         }
 
         database.files.insert_one(file_document)
 
-        flash("File uploaded successfully!", "success")
+        flash("File uploaded successfully to MongoDB!", "success")
 
-    except Exception:
+    except Exception as error:
 
-        if os.path.exists(file_path):
-            os.remove(file_path)
+        # Remove GridFS data if metadata saving fails.
+        if gridfs_id is not None:
+            try:
+                gridfs_bucket.delete(gridfs_id)
+            except Exception:
+                pass
 
-        flash("File upload failed. Please try again.", "danger")
+        current_app.logger.exception("GridFS upload failed: %s", error)
+
+        flash(
+            "File upload failed. Please try again.",
+            "danger"
+        )
 
     return redirect(url_for("files.my_files"))
 
 
 # ==========================================
-# DOWNLOAD FILE
+# DOWNLOAD FILE FROM MONGODB GRIDFS
 # ==========================================
 
 @files_bp.route("/download/<file_id>")
@@ -235,17 +257,44 @@ def download_file(file_id):
         flash("File not found.", "danger")
         return redirect(url_for("files.my_files"))
 
-    file_path = file_document["file_path"]
+    gridfs_id = file_document.get("gridfs_id")
 
-    if not os.path.isfile(file_path):
-        flash("File is missing from storage.", "danger")
+    if not gridfs_id:
+        flash(
+            "This file is not available in MongoDB storage. Please upload it again.",
+            "warning"
+        )
         return redirect(url_for("files.my_files"))
 
-    return send_file(
-        file_path,
-        as_attachment=True,
-        download_name=file_document["original_name"]
-    )
+    try:
+
+        gridfs_bucket = get_gridfs_bucket(database)
+
+        download_stream = gridfs_bucket.open_download_stream(
+            gridfs_id
+        )
+
+        file_data = download_stream.read()
+
+        return send_file(
+            BytesIO(file_data),
+            as_attachment=True,
+            download_name=file_document["original_name"],
+            mimetype=file_document.get(
+                "content_type",
+                "application/octet-stream"
+            )
+        )
+
+    except (NoFile, Exception) as error:
+
+        current_app.logger.exception(
+            "GridFS download failed: %s",
+            error
+        )
+
+        flash("File could not be downloaded.", "danger")
+        return redirect(url_for("files.my_files"))
 
 
 # ==========================================
